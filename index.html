@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>證明與三心 互動講解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 像一位講得很清楚的家教，口語、鼓勵學生自己拖拉觀察
+   IDEA: 一本會動的幾何作圖紙——每個觀念都在方格紙上用尺規畫給你看
+   PICTURE: 每一節配一張可拖曳頂點的作圖，數值即時更新
+   COLOUR and TYPE: 白紙＋深墨；外心藍、內心紅、重心洋紅；Noto Sans TC，線段名用襯線斜體
+   LAYOUT: 頂部兩大分頁(3-1 / 3-2)＋節次列；每節左講解、右作圖，窄螢幕上下堆疊 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151b);--ink:light-dark(#17202e,#e7ebf1);--mute:light-dark(#5d6877,#9aa5b4);--paper:light-dark(#f6f9fd,#171d26);--grid:light-dark(#e4eaf3,#212935);--line:light-dark(#d7dee8,#2c3644);--o:light-dark(#1f5fd1,#76a8ff);--i:light-dark(#d23a22,#ff7d62);--g:light-dark(#a8307c,#e783c4);--hl:light-dark(#fff0a0,#544a10);--tf:light-dark(rgba(23,32,46,.035),rgba(231,235,241,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.ol{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;text-decoration:overline;text-decoration-thickness:1px;padding:0 1px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.25;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);padding:28px 0 0}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:900;letter-spacing:.02em}
+.top p{margin:6px 0 18px;opacity:.8;max-width:62ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:12px 12px 0 0;padding:12px 22px;min-height:48px;background:transparent;color:var(--bg);font-weight:700;font-size:17px;cursor:pointer;opacity:.7}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.jump button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.jump button:hover{border-color:var(--ink)}
+@media(max-width:900px){.jump{position:static}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>第三章　幾何推理</h1>
+    <p>3-1 證明與推理・3-2 三角形三心性質——觀念互動講解。圖上的圓點都可以拖，數值會跟著即時改變；底線空格點一下會顯示答案。</p>
+    <nav class="tabs" role="tablist">
+      <button type="button" data-tab="s31" role="tab">3-1 證明與推理</button>
+      <button type="button" data-tab="s32" role="tab">3-2 三角形三心</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);padding:44px 0;border-top:1px solid var(--line);align-items:start}
+.sec:first-of-type{border-top:0}
+.sec.full{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+.no{display:inline-block;font-weight:900;color:var(--i);margin-right:8px}
+.sec h2{font-size:clamp(24px,2.8vw,32px);font-weight:900;margin-bottom:12px}
+.sec h3{font-size:18px;font-weight:700;margin:20px 0 6px}
+.sec p{margin:8px 0;max-width:68ch}
+.sec ul,.sec ol{padding-left:1.3em;margin:8px 0}.sec li{margin:4px 0}
+.f{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.f b{color:var(--i)}
+.tip{border-left:4px solid var(--o);padding:6px 14px;margin:14px 0;color:var(--mute)}
+.warn{border-left:4px solid var(--i);padding:6px 14px;margin:14px 0}
+.blank{display:inline-block;min-width:4.6em;min-height:30px;border:0;border-bottom:2px solid var(--i);background:none;color:var(--i);font-weight:700;padding:0 6px;margin:0 3px;cursor:pointer;border-radius:4px 4px 0 0;vertical-align:baseline}
+.blank span{visibility:hidden}.blank.on{background:var(--hl)}.blank.on span{visibility:visible}
+.rv{border:1px solid var(--i);color:var(--i);background:none;border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer;font-weight:700;margin-top:8px}
+.sv{width:100%;height:auto;display:block;touch-action:none;border-radius:14px;border:1px solid var(--line);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;user-select:none}
+.sv text{font:600 16px "Noto Sans TC",sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.sv text.sm{font-size:13.5px}
+.tri{fill:var(--tf);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.seg{stroke:var(--ink);stroke-width:2}
+.pb{stroke:var(--o);stroke-width:1.4;stroke-dasharray:7 5}
+.bis{stroke:var(--i);stroke-width:1.6;stroke-dasharray:7 5}
+.med{stroke:var(--g);stroke-width:1.9}
+.cc{fill:none;stroke-width:1.7;stroke-dasharray:4 4}.cc.o{stroke:var(--o)}.cc.i{stroke:var(--i)}
+.rad{stroke-width:1.7;stroke-dasharray:2 4}.rad.o{stroke:var(--o)}.rad.i{stroke:var(--i)}
+.mk{fill:none;stroke:var(--ink);stroke-width:1.6}.mk.o{stroke:var(--o)}.mk.i{stroke:var(--i)}
+.am{fill:none;stroke-width:2.6}.am.o{stroke:var(--o)}.am.i{stroke:var(--i)}
+.dot{fill:var(--ink)}.dot.o{fill:var(--o)}.dot.i{fill:var(--i)}.dot.g{fill:var(--g)}
+.sv text.o{fill:var(--o)}.sv text.i{fill:var(--i)}.sv text.g{fill:var(--g)}.sv text.mu{fill:var(--mute)}
+.hd{cursor:grab}.hd:active{cursor:grabbing}.hit{fill:transparent}.knob{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.hd:hover .knob{fill:var(--hl)}
+.fa{fill:color-mix(in srgb,var(--o) 20%,transparent)}.fb{fill:color-mix(in srgb,var(--i) 18%,transparent)}.fc{fill:color-mix(in srgb,var(--g) 20%,transparent)}
+.f6a{fill:color-mix(in srgb,var(--g) 26%,transparent)}.f6b{fill:color-mix(in srgb,var(--o) 14%,transparent)}
+.tg{stroke-width:6;stroke-linecap:round;opacity:.7}.t1{stroke:var(--o)}.t2{stroke:var(--i)}.t3{stroke:var(--g)}
+.fp{fill:var(--hl)}.par{stroke:var(--ink);stroke-width:2.4}
+.aux{stroke:var(--mute);stroke-width:1.3;stroke-dasharray:5 5}
+.hl{stroke:var(--i);stroke-width:5;stroke-linecap:round}
+.axis{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:8 6}
+.fq{fill:color-mix(in srgb,var(--o) 16%,transparent)}.mq{fill:none;stroke:var(--o);stroke-width:2.6}
+.sct{stroke-width:1.5}.sct.p1{fill:color-mix(in srgb,var(--i) 32%,transparent);stroke:var(--i)}.sct.p2{fill:color-mix(in srgb,var(--o) 32%,transparent);stroke:var(--o)}
+.arw{stroke:var(--g);stroke-width:2.5}.pin{fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ck{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--i)}
+.rng{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0}
+.rng input{width:100%;accent-color:var(--i);height:32px}.rng b{text-align:right}
+.info{display:grid;gap:4px;margin-top:12px}
+.kv{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 12px;background:var(--paper);border-radius:8px}
+.kv span{color:var(--mute)}.kv b{font-weight:700;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:8px}
+.lg i{display:inline-block;width:22px;height:0;border-top:2.5px dashed;vertical-align:middle;margin-right:6px}
+.ex{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:18px 0;background:var(--bg);box-shadow:0 2px 0 var(--line)}
+.exh{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:8px}
+.exh .tag{background:var(--o);color:var(--bg);border-radius:6px;padding:1px 9px;font-size:14px}
+.exb{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:start}
+.exb.nf{grid-template-columns:minmax(0,1fr)}
+.exb p{margin:0 0 6px}.exb .idea{font-size:15px;color:var(--mute);border-left:3px solid var(--o);padding-left:10px;margin-top:8px}
+@media(max-width:520px){.exb{grid-template-columns:minmax(0,1fr)}.exb svg{max-width:260px}}
+.pf{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.pf th{text-align:left;font-size:13.5px;color:var(--mute);font-weight:500;border-bottom:1.5px solid var(--ink);padding:4px 8px}
+.pf td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top;transition:filter .3s,opacity .3s}
+.pf td:first-child{width:62%}.pf td:last-child{color:var(--mute);font-size:14.5px}
+.pf td .nb{display:inline-block;min-width:1.4em;color:var(--o);font-weight:900}
+.pf tr.off td{filter:blur(5px);opacity:.35;user-select:none}
+.ex .ctl{margin:10px 0 4px}.ex .chip{min-height:38px;padding:4px 12px;font-size:15px}
+.exrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:start;margin-top:14px}.exrow>.tip{margin:18px 0}
+@media(max-width:900px){.exrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main class="wrap">
+<!-- ================= 3-1 ================= -->
+<div class="tab" id="s31">
+<div class="jump">
+  <button type="button" data-go="a1">證明與分析</button><button type="button" data-go="a2">全等與相似</button><button type="button" data-go="a3">平行線</button><button type="button" data-go="a4">中垂線・角平分線</button><button type="button" data-go="a5">特殊四邊形</button><button type="button" data-go="a6">中點連線與梯形</button><button type="button" data-go="a7">內分比</button><button type="button" data-go="a8">代數證明</button><button type="button" data-go="a9">例子與反例</button>
+</div>
+
+<section class="sec" id="a1">
+  <div>
+    <h2><span class="no">1</span>什麼是證明？先分析，再證明</h2>
+    <p>依據<b>「已知條件」</b>，並適時引入一些<b>「適當的數學性質」</b>，一步一步有根據地推導出<b>結論</b>——這個推理過程就叫做<b>證明</b>。</p>
+    <div class="f">每一步都要回答「為什麼？」：理由只能是 <b>已知條件、定義、或學過的性質（定理）</b>。<br>書寫格式：<b>∵</b> 條件…　<b>∴</b> 結果…（理由）</div>
+    <h3>分析 vs. 證明：方向相反</h3>
+    <ul>
+      <li><b>分析</b>（在草稿上想）：從<b>結論往回推</b>，一直問「要得到它，我需要什麼？」直到碰到已知條件。</li>
+      <li><b>證明</b>（寫在答案上）：把分析出的路線<b>倒過來</b>，從已知條件一路寫到結論。</li>
+    </ul>
+    <p>右邊選一種「要證明的目標」，按「下一步」看思考路線怎麼長出來，再切換成「寫成證明」看看順序如何反過來。</p>
+    <div class="ex" data-ex="a1"></div>
+    <div class="tip">證明常用的性質：三角形全等、三角形相似、平行線、中垂線、角平分線、特殊四邊形。下面每一節逐一整理。</div>
+  </div>
+  <div>
+    <style>
+      .flowbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+      #flowList{list-style:none;padding:0;margin:8px 0}
+      #flowList li{margin:0}
+      #flowList .st{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);opacity:.25;transition:opacity .35s,border-color .35s}
+      #flowList .st.on{opacity:1;border-color:var(--ink)}
+      #flowList .st em{font-style:normal;font-weight:900;color:var(--i);margin-right:8px}
+      #flowList .arr{text-align:center;color:var(--mute);font-size:14px;padding:3px 0;opacity:.2}
+      #flowList .arr.on{opacity:1}
+      #flowHint{font-weight:700;margin:4px 0 0}
+      #flowAlt{font-size:15px;color:var(--mute);margin-top:10px}
+    </style>
+    <div class="flowbox">
+      <div class="ctl" id="flowChips"></div>
+      <div class="ctl">
+        <button type="button" class="chip" data-fd="ana" aria-pressed="true">分析（由結論往回想）</button>
+        <button type="button" class="chip" data-fd="pf" aria-pressed="false">寫成證明（由已知往下寫）</button>
+      </div>
+      <p id="flowHint"></p>
+      <ol id="flowList"></ol>
+      <div class="ctl"><button type="button" class="chip" id="flowNext">下一步 ▸</button><button type="button" class="chip" id="flowAll">全部展開</button><button type="button" class="chip" id="flowReset">重來</button></div>
+      <div id="flowAlt"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="a2">
+  <div>
+    <h2><span class="no">2</span>證明工具箱：全等與相似</h2>
+    <h3>三角形全等的五種判別</h3>
+    <p><b>SSS、SAS、ASA、AAS、RHS</b>。注意 SAS 的 A 必須是兩邊的<b>夾角</b>；ASA 的 S 必須是兩角的<b>夾邊</b>；RHS 只能用在<b>直角三角形</b>（斜邊＋一股）。</p>
+    <p><b>不能</b>用的：SSA（兩邊＋非夾角）、AAA（三角相等只代表形狀一樣）。</p>
+    <div class="f">全等之後：<b>對應邊相等、對應角相等</b>——這就是證明「線段相等」「角相等」最常用的一步。</div>
+    <h3>三角形相似的三種判別</h3>
+    <p><b>AA、SAS、SSS</b> 相似（SAS 相似是兩邊<b>成比例</b>且夾角相等；SSS 相似是三邊<b>成比例</b>）。</p>
+    <div class="f">若相似比為 <span class="m">k</span>：對應邊比 = 對應高比 = 周長比 = <b>k</b>；面積比 = <b>k²</b>。</div>
+    <h3>常被忽略的「隱藏條件」</h3>
+    <ul><li>公用邊、公用角</li><li>對頂角相等</li><li>等量加（減）等量，結果仍相等</li><li>平行線造成的同位角、內錯角</li></ul>
+    <div class="ex" data-ex="a2"></div>
+  </div>
+  <div>
+    <div class="ctl" id="cgChips"></div>
+    <svg class="sv" id="figCg" viewBox="0 0 460 220" aria-label="全等與相似判別圖"></svg>
+    <div class="info" id="cgInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="a3">
+  <div>
+    <h2><span class="no">3</span>平行線的角</h2>
+    <p>兩條平行線 <span class="m">L ∥ M</span> 被一條截線所截，會產生 8 個角：</p>
+    <ul>
+      <li><b>同位角相等</b>（位置相同的角，如 ∠1 與 ∠5）</li>
+      <li><b>內錯角相等</b>（在兩線之間、截線兩側，如 ∠3 與 ∠5）</li>
+      <li><b>同側內角互補</b>（在兩線之間、截線同側，和為 180°，如 ∠3 與 ∠6）</li>
+    </ul>
+    <div class="f">反過來也成立：只要找到一組<b>同位角相等</b>、或<b>內錯角相等</b>、或<b>同側內角互補</b>，就能證明<b>兩直線平行</b>。</div>
+    <p>拖動滑桿改變截線的斜度，看看哪些角永遠相等。</p>
+    <div class="ex" data-ex="a3"></div>
+  </div>
+  <div>
+    <div class="ctl" id="pChips">
+      <button type="button" class="chip" data-pt="co" aria-pressed="true">同位角</button>
+      <button type="button" class="chip" data-pt="alt" aria-pressed="false">內錯角</button>
+      <button type="button" class="chip" data-pt="same" aria-pressed="false">同側內角</button>
+      <button type="button" class="chip" id="pNext">換一組 ↻</button>
+    </div>
+    <svg class="sv" id="figP" viewBox="0 0 520 300" aria-label="平行線截角圖"></svg>
+    <div class="rng"><label for="th">截線傾斜角</label><input type="range" id="th" min="25" max="155" value="58"><b id="thv"></b></div>
+    <div class="info" id="pInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="a4">
+  <div>
+    <h2><span class="no">4</span>中垂線與角平分線</h2>
+    <h3>中垂線性質</h3>
+    <div class="f">中垂線上任一點，到線段<b>兩端點</b>等距：P 在 <span class="ol">AB</span> 的中垂線上 ⇒ <span class="ol">PA</span> = <span class="ol">PB</span>。<br>反之，到兩端點等距的點，一定在中垂線上。</div>
+    <p>證法：△PMA 與 △PMB 中，<span class="ol">AM</span>=<span class="ol">BM</span>、∠PMA=∠PMB=90°、<span class="ol">PM</span> 公用 ⇒ SAS 全等。</p>
+    <h3>角平分線性質</h3>
+    <div class="f">角平分線上任一點，到角的<b>兩邊</b>等距。<br>反之，在角內部到兩邊等距的點，一定在角平分線上。</div>
+    <p>證法：兩個直角三角形，斜邊 <span class="ol">OP</span> 公用、夾角相等 ⇒ AAS 全等。</p>
+    <div class="tip">記法：中垂線 → 到兩個「<b>點</b>」等距；角平分線 → 到兩條「<b>邊（線）</b>」等距。3-2 的外心、內心就是從這兩個性質來的。</div>
+    <div class="ex" data-ex="a4"></div>
+  </div>
+  <div>
+    <style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}.cap{font-weight:700;margin:0 0 6px}</style>
+    <div class="two">
+      <div><p class="cap">中垂線：拖動 P</p><svg class="sv" id="figM" viewBox="0 0 300 260" aria-label="中垂線性質"></svg><div class="info" id="mInfo"></div></div>
+      <div><p class="cap">角平分線：拖動 P</p><svg class="sv" id="figB" viewBox="0 0 300 260" aria-label="角平分線性質"></svg><div class="info" id="bInfo"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a5">
+  <div>
+    <h2><span class="no">5</span>特殊四邊形的性質</h2>
+    <p>點一下表頭的四邊形，看它擁有哪些性質。關係：<b>正方形</b>既是長方形也是菱形；長方形、菱形都是特殊的<b>平行四邊形</b>。</p>
+    <style>
+      .scroll{overflow-x:auto}.qt{width:100%;border-collapse:collapse;min-width:640px;font-size:15.5px}
+      .qt th,.qt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:center}
+      .qt th:first-child,.qt td:first-child{text-align:left;white-space:nowrap}
+      .qt thead button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;min-height:44px;cursor:pointer;font-weight:700;white-space:nowrap}
+      .qt thead button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+      .qt td.y{color:var(--o);font-weight:900}.qt td.n{color:var(--mute)}.qt td.p{color:var(--g);font-weight:700}
+      .qt .on{background:var(--hl)}
+      .qwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start}
+      @media(max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <div class="qwrap">
+    <div class="exrow"><div class="scroll"><table class="qt" id="qt"></table></div><div class="ex" data-ex="a5"></div></div>
+      <div><svg class="sv" id="figQs" viewBox="0 0 240 200" aria-label="四邊形示意圖"></svg><p id="qNote" style="font-size:15px;color:var(--mute)"></p></div>
+    </div>
+    <div class="tip">要證「某四邊形是平行四邊形」，五選一：兩組對邊平行／兩組對邊相等／<b>一組對邊平行且相等</b>／對角線互相平分／兩組對角相等。</div>
+  </div>
+</section>
+
+<section class="sec" id="a6">
+  <div>
+    <h2><span class="no">6</span>中點連線與梯形中線</h2>
+    <h3>三角形兩邊中點連線</h3>
+    <div class="f">連接三角形兩邊中點的線段，<b>平行第三邊</b>，且長度為第三邊的<b>一半</b>。</div>
+    <h3>四邊形四邊中點連線</h3>
+    <ul>
+      <li>任意四邊形四邊中點 E、F、G、H 連起來，一定是<b>平行四邊形</b>（因為 <span class="ol">EF</span>、<span class="ol">HG</span> 都平行且等於 ½<span class="ol">AC</span>）。</li>
+      <li><b>EFGH 面積 = ½ ABCD 面積</b>；EFGH 周長 = 兩對角線長的和。</li>
+    </ul>
+    <h3>梯形（<span class="ol">AD</span> ∥ <span class="ol">BC</span>）</h3>
+    <ul>
+      <li>兩腰中點連線（<b>中線</b>）<span class="ol">EF</span> ∥ <span class="ol">AD</span> ∥ <span class="ol">BC</span>，且 <span class="ol">EF</span> = <span class="fr"><span><span class="ol">AD</span> + <span class="ol">BC</span></span><span>2</span></span>（上底加下底除以 2）。</li>
+      <li>兩<b>對角線中點</b> M、N 的連線也落在中線上，且 <span class="ol">MN</span> = <span class="fr"><span><span class="ol">BC</span> − <span class="ol">AD</span></span><span>2</span></span>（下底減上底除以 2）。</li>
+    </ul>
+    <p>這些都可以用「三角形兩邊中點連線」證出來：例如在 △ABC 中，E、N 是兩邊中點，所以 <span class="ol">EN</span> = ½<span class="ol">BC</span>。</p>
+    <div class="ex" data-ex="a6"></div>
+  </div>
+  <div>
+    <p class="cap">四邊中點：拖動 A、B、C、D</p>
+    <svg class="sv" id="figQ" viewBox="0 0 460 330" aria-label="四邊形中點連線"></svg>
+    <div class="info" id="qInfo"></div>
+    <p class="cap" style="margin-top:22px">梯形：調整上底、下底</p>
+    <svg class="sv" id="figTz" viewBox="0 0 640 330" aria-label="梯形中線"></svg>
+    <div class="rng"><label for="tAD">上底 AD</label><input type="range" id="tAD" min="1" max="12" value="4"><b id="tADv"></b></div>
+    <div class="rng"><label for="tBC">下底 BC</label><input type="range" id="tBC" min="2" max="14" value="10"><b id="tBCv"></b></div>
+    <div class="info" id="tzInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="a7">
+  <div>
+    <h2><span class="no">7</span>三角形內分比性質</h2>
+    <div class="f">若 <span class="ol">AD</span> 是 ∠BAC 的角平分線，交 <span class="ol">BC</span> 於 D，則<br><b><span class="ol">AB</span> ： <span class="ol">AC</span> ＝ <span class="ol">BD</span> ： <span class="ol">CD</span></b></div>
+    <p>理由（面積法）：</p>
+    <ul>
+      <li>△ABD 與 △ACD 的底在同一直線、<b>高相同</b>，所以面積比 = <span class="ol">BD</span> : <span class="ol">CD</span>。</li>
+      <li>D 在角平分線上，到 <span class="ol">AB</span>、<span class="ol">AC</span> <b>等距</b>；把 <span class="ol">AB</span>、<span class="ol">AC</span> 當底，高一樣，所以面積比 = <span class="ol">AB</span> : <span class="ol">AC</span>。</li>
+      <li>同一個比，兩種算法 ⇒ 兩比相等。</li>
+    </ul>
+    <div class="tip">口訣：「角平分線把對邊，分成跟兩鄰邊一樣的比」。</div>
+    <div class="ex" data-ex="a7"></div>
+  </div>
+  <div>
+    <svg class="sv" id="figR" viewBox="0 0 480 290" aria-label="內分比性質"></svg>
+    <div class="info" id="rInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="a8">
+  <div>
+    <h2><span class="no">8</span>代數證明：先把數「翻譯」成式子</h2>
+    <p>代數證明的關鍵是：用<b>代數式</b>表示題目裡的數，再整理成想要的樣子。</p>
+    <style>.rt{width:100%;border-collapse:collapse;font-size:15.5px}.rt td{border-bottom:1px solid var(--line);padding:7px 8px}.rt td:last-child{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:17px;white-space:nowrap}</style>
+    <table class="rt">
+      <tr><td>偶數</td><td>2n</td></tr>
+      <tr><td>奇數</td><td>2n + 1（或 2n − 1）</td></tr>
+      <tr><td>連續兩整數</td><td>n，n + 1</td></tr>
+      <tr><td>連續兩奇數</td><td>2n − 1，2n + 1</td></tr>
+      <tr><td>k 的倍數</td><td>k·n</td></tr>
+      <tr><td>除以 k 餘 r</td><td>k·q + r</td></tr>
+    </table>
+    <p style="font-size:14px;color:var(--mute)">（n、q 為整數）</p>
+    <div class="f">目標的樣子：<b>偶數</b> ⇒ 整理成 2 ×（整數）；<b>奇數</b> ⇒ 2 ×（整數）+ 1；<b>k 的倍數</b> ⇒ k ×（整數）。</div>
+    <div class="warn">兩個<b>不同</b>的數要用<b>不同</b>的字母（a = 2m+1、b = 2n+1），不能都寫 2n+1，否則等於假設 a = b。</div>
+    <div class="ex" data-ex="a8"></div>
+  </div>
+  <div>
+    <style>
+      .calc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+      .calc select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg);font-size:16px}
+      .calc .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      #alg{margin-top:14px;font-size:17px;line-height:2}
+      #alg .m{font-family:"Cambria Math","Times New Roman",serif;font-style:italic}
+      #alg .res{display:inline-block;background:var(--hl);padding:0 10px;border-radius:6px;font-weight:900}
+    </style>
+    <div class="calc">
+      <p class="cap">奇偶運算實驗室</p>
+      <div class="row">
+        <span>a 是</span><select id="aP" aria-label="a 的奇偶"><option value="o">奇數</option><option value="e">偶數</option></select>
+        <select id="op" aria-label="運算"><option>+</option><option>−</option><option>×</option></select>
+        <span>b 是</span><select id="bP" aria-label="b 的奇偶"><option value="o">奇數</option><option value="e" selected>偶數</option></select>
+      </div>
+      <div id="alg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec full" id="a9">
+  <div>
+    <h2><span class="no">9</span>例子、反例與逆敘述</h2>
+    <style>.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}.g3>div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}.g3 h3{margin-top:0}</style>
+    <div class="g3">
+      <div><h3>例子 ≠ 證明</h3><p>驗證 1、3、5 都成立，不代表「所有奇數」都成立。證明必須對<b>每一種情況</b>都成立，所以要用代數式或幾何性質。</p></div>
+      <div><h3>一個反例就能推翻</h3><p>「質數都是奇數」？只要舉出 <b>2</b> 這一個反例，整句話就是錯的。判斷題遇到「必定、一定、所有」時，先試著找反例。</p></div>
+      <div><h3>逆敘述不一定成立</h3><p>「若兩角是對頂角，則兩角相等」✓<br>逆敘述「若兩角相等，則為對頂角」✗<br>用性質時要注意<b>方向</b>：由 A 推得 B，不代表由 B 推得 A。</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= 3-2 ================= -->
+<div class="tab" id="s32" hidden>
+<div class="jump">
+  <button type="button" data-go="b1">外心</button><button type="button" data-go="b2">內心</button><button type="button" data-go="b3">重心</button><button type="button" data-go="b4">特殊三角形的三心</button><button type="button" data-go="b5">三心總整理</button>
+</div>
+
+<section class="sec" id="b1">
+  <div>
+    <h2><span class="no">1</span>外心 O</h2>
+    <p>(1) O 為△ABC 的外心 ⇒ 三邊<button type="button" class="blank"><span>中垂線</span></button>的交點。</p>
+    <p>(2) <span class="ol">OA</span> = <span class="ol">OB</span> = <span class="ol">OC</span> = 外接圓半徑，故外心到<button type="button" class="blank"><span>三頂點</span></button>等距。</p>
+    <p style="font-size:15px;color:var(--mute)">為什麼？O 在 <span class="ol">AB</span> 的中垂線上 ⇒ <span class="ol">OA</span>=<span class="ol">OB</span>；O 在 <span class="ol">BC</span> 的中垂線上 ⇒ <span class="ol">OB</span>=<span class="ol">OC</span>。</p>
+    <p>(3) 外心的位置隨三角形種類不同：</p>
+    <ul>
+      <li>銳角三角形：外心在<button type="button" class="blank"><span>內部</span></button></li>
+      <li>直角三角形：外心在<button type="button" class="blank"><span>斜邊中點</span></button></li>
+      <li>鈍角三角形：外心在<button type="button" class="blank"><span>外部</span></button></li>
+    </ul>
+    <div class="f">外心與<button type="button" class="blank"><span>銳角三角形</span></button>：<b>∠BOC = 2∠A</b>，∠COA = 2∠B，∠AOB = 2∠C<br>（圓心角是同弧圓周角的 2 倍）</div>
+    <div class="f">外心與<button type="button" class="blank"><span>鈍角三角形</span></button>：若 ∠A 是鈍角，<b>∠BOC = 360° − 2∠A</b></div>
+    <div class="f">外心與<button type="button" class="blank"><span>直角三角形</span></button>：外心在斜邊<button type="button" class="blank"><span>中點</span></button>上，外接圓半徑 = <b>斜邊的一半</b></div>
+    <button type="button" class="rv" data-reveal>顯示／隱藏全部答案</button>
+  </div>
+  <div>
+    <div class="ctl"><button type="button" class="chip" data-po="acute" aria-pressed="true">銳角</button><button type="button" class="chip" data-po="right" aria-pressed="false">直角</button><button type="button" class="chip" data-po="obtuse" aria-pressed="false">鈍角</button></div>
+    <svg class="sv" id="figO" viewBox="0 0 640 440" aria-label="外心互動圖"></svg>
+    <div class="lg"><span><i style="color:var(--o)"></i>三邊中垂線</span><span><i style="color:var(--o)"></i>外接圓</span></div>
+    <div class="info" id="oInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="b2">
+  <div>
+    <h2><span class="no">2</span>內心 I</h2>
+    <p>(1) I 為△ABC 的內心 ⇒ 三內角<button type="button" class="blank"><span>角平分線</span></button>的交點。</p>
+    <p>(2) <span class="ol">IF</span> = <span class="ol">ID</span> = <span class="ol">IE</span> = <button type="button" class="blank"><span>內切圓半徑</span></button>，故內心到<button type="button" class="blank"><span>三邊</span></button>等距。</p>
+    <p style="font-size:14px;color:var(--mute)">常見錯誤：這裡是<b>內切圓</b>半徑 r，不是外接圓半徑。</p>
+    <div class="f">② 角度：<b>∠BIC = 90° + ½∠A</b>，∠AIC = 90° + ½∠B，∠AIB = 90° + ½∠C</div>
+    <div class="f">③ 面積比：△ABI : △BCI : △ACI = <span class="ol">AB</span> : <span class="ol">BC</span> : <span class="ol">AC</span><br>（三個小三角形的高都是 r）</div>
+    <div class="f">④ △ABC 面積 = ½(<button type="button" class="blank" style="min-width:9em"><span><span class="ol">AB</span>·r + <span class="ol">BC</span>·r + <span class="ol">AC</span>·r</span></button>) = ½ r s，s = <span class="ol">AB</span>+<span class="ol">BC</span>+<span class="ol">AC</span>（周長）</div>
+    <div class="f">⑤ 切線長（從同一點到圓的兩切線段等長）：<br>
+      <span class="ol">CE</span> = <span class="ol">CD</span> = <span class="fr"><span><span class="ol">AC</span>+<span class="ol">BC</span>−<span class="ol">AB</span></span><span>2</span></span>，
+      <span class="ol">AE</span> = <span class="ol">AF</span> = <span class="fr"><span><span class="ol">AB</span>+<span class="ol">AC</span>−<span class="ol">BC</span></span><span>2</span></span>，
+      <span class="ol">BD</span> = <span class="ol">BF</span> = <span class="fr"><span><span class="ol">BA</span>+<span class="ol">BC</span>−<span class="ol">AC</span></span><span>2</span></span></div>
+    <div class="f">⑥ 過內心 I 作 <span class="ol">AB</span> 的平行線交 <span class="ol">AC</span>、<span class="ol">BC</span> 於 J、K：<b><span class="ol">AJ</span> = <span class="ol">JI</span>，<span class="ol">BK</span> = <span class="ol">KI</span></b> ⇒ △CJK 周長 = <span class="ol">AC</span> + <span class="ol">BC</span><br><span style="font-size:14px;color:var(--mute)">（∠JAI = ∠IAB = ∠JIA，內錯角＋角平分線 ⇒ △AJI 等腰）</span></div>
+    <button type="button" class="rv" data-reveal>顯示／隱藏全部答案</button>
+  </div>
+  <div>
+    <div class="ctl">
+      <label class="ck"><input type="checkbox" id="tArea">③ 三塊面積</label>
+      <label class="ck"><input type="checkbox" id="tTan">⑤ 切線長</label>
+      <label class="ck"><input type="checkbox" id="tPar">⑥ 過 I 作平行線</label>
+    </div>
+    <svg class="sv" id="figI" viewBox="0 0 640 440" aria-label="內心互動圖"></svg>
+    <div class="lg"><span><i style="color:var(--i)"></i>三內角角平分線</span><span><i style="color:var(--i)"></i>內切圓</span></div>
+    <div class="info" id="iInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="b3">
+  <div>
+    <h2><span class="no">3</span>重心 G</h2>
+    <p>(1) G 為△ABC 的重心 ⇒ 三邊<button type="button" class="blank"><span>中線</span></button>的交點。（中線：頂點連到對邊中點）</p>
+    <p>(2) 重心是三角形的<b>平衡支點</b>：用一根手指頂在重心，厚度均勻的三角形板會平衡。</p>
+    <div class="f">② <span class="ol">AG</span> : <span class="ol">GD</span> = <span class="ol">BG</span> : <span class="ol">GE</span> = <span class="ol">CG</span> : <span class="ol">GF</span> = <b>2 : 1</b><br><span style="font-size:15px;color:var(--mute)">重心到頂點的距離，是重心到對邊中點的 2 倍；重心把中線分成 ⅔ 與 ⅓。</span></div>
+    <div class="f">③ △ABG = △BCG = △ACG = <b>⅓</b> △ABC</div>
+    <div class="f">④ △AFG = △BFG = △BDG = △CDG = △CEG = △AEG = <b>⅙</b> △ABC</div>
+    <p style="font-size:15px;color:var(--mute)">為什麼六塊一樣大？例如 △BDG、△CDG 底 <span class="ol">BD</span>=<span class="ol">DC</span>、高相同；再搭配 ③ 的三等分就推得出來。</p>
+    <button type="button" class="rv" data-reveal>顯示／隱藏全部答案</button>
+  </div>
+  <div>
+    <div class="ctl">
+      <span>面積：</span>
+      <label class="ck"><input type="radio" name="gA" value="0" checked>不顯示</label>
+      <label class="ck"><input type="radio" name="gA" value="3">三等分</label>
+      <label class="ck"><input type="radio" name="gA" value="6">六等分</label>
+      <label class="ck"><input type="checkbox" id="tPin">平衡支點</label>
+    </div>
+    <svg class="sv" id="figG" viewBox="0 0 640 440" aria-label="重心互動圖"></svg>
+    <div class="info" id="gInfo"></div>
+  </div>
+</section>
+
+<section class="sec" id="b4">
+  <div>
+    <h2><span class="no">4</span>特殊三角形的三心</h2>
+    <h3>直角三角形（∠C = 90°，斜邊 <span class="ol">AB</span>）</h3>
+    <div class="f">內切圓半徑 <b>r = <span class="fr"><span><span class="ol">AC</span>+<span class="ol">BC</span>−<span class="ol">AB</span></span><span>2</span></span></b>，外接圓半徑 <b>R = <span class="fr"><span><span class="ol">AB</span></span><span>2</span></span></b><br>
+      重心到外心的距離 = 斜邊的 <b>⅙</b>：<span class="ol">OG</span> = ⅓<span class="ol">OC</span> = ⅙<span class="ol">AB</span></div>
+    <p style="font-size:15px;color:var(--mute)">因為外心 O 是斜邊中點，<span class="ol">CO</span> 就是斜邊上的中線，重心 G 在 <span class="ol">CO</span> 上且 <span class="ol">OG</span> = ⅓<span class="ol">OC</span>，而 <span class="ol">OC</span> = R = ½<span class="ol">AB</span>。</p>
+    <h3>正三角形（邊長 a）</h3>
+    <div class="f">中垂線、角平分線、中線（也是高）是同一直線，所以<button type="button" class="blank"><span>三心合一</span></button>。<br>
+      內切圓半徑 <b>r = <span class="fr"><span>√3 a</span><span>6</span></span></b>，外接圓半徑 <b>R = <span class="fr"><span>√3 a</span><span>3</span></span></b>（R = 2r）</div>
+    <h3>等腰三角形</h3>
+    <div class="f">頂角的中垂線、角平分線、中線是同一直線，所以<button type="button" class="blank"><span>三心共線</span></button>（都在底邊的高上）。</div>
+    <button type="button" class="rv" data-reveal>顯示／隱藏全部答案</button>
+  </div>
+  <div>
+    <div class="ctl"><button type="button" class="chip" data-sm="right" aria-pressed="true">直角三角形</button><button type="button" class="chip" data-sm="equi" aria-pressed="false">正三角形</button><button type="button" class="chip" data-sm="iso" aria-pressed="false">等腰三角形</button></div>
+    <svg class="sv" id="figS" viewBox="0 0 640 440" aria-label="特殊三角形三心"></svg>
+    <div class="rng"><label for="s1" id="l1"></label><input type="range" id="s1" step="1"><b id="s1v"></b></div>
+    <div class="rng" id="w2"><label for="s2" id="l2"></label><input type="range" id="s2" step="1"><b id="s2v"></b></div>
+    <div class="lg"><span style="color:var(--o)">● O 外心</span><span style="color:var(--i)">● I 內心</span><span style="color:var(--g)">● G 重心</span></div>
+    <div class="info" id="sInfo"></div>
+  </div>
+</section>
+
+<section class="sec full" id="b5">
+  <div>
+    <h2><span class="no">5</span>三心總整理</h2>
+    <style>
+      .ct{width:100%;border-collapse:collapse;font-size:15.5px}
+      .ct th,.ct td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+      .ct thead th{font-size:17px}.ct th.o{color:var(--o)}.ct th.i{color:var(--i)}.ct th.g{color:var(--g)}
+      @media(max-width:600px){.ct{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:700}}
+    </style>
+    <table class="ct stack">
+      <thead><tr><th></th><th class="o">外心 O</th><th class="i">內心 I</th><th class="g">重心 G</th></tr></thead>
+      <tbody>
+        <tr><td data-l="">交點</td><td data-l="外心 O">三邊<b>中垂線</b></td><td data-l="內心 I">三內角<b>角平分線</b></td><td data-l="重心 G">三邊<b>中線</b></td></tr>
+        <tr><td data-l="">等距／比例</td><td data-l="外心 O">到<b>三頂點</b>等距（= R）</td><td data-l="內心 I">到<b>三邊</b>等距（= r）</td><td data-l="重心 G">頂點到 G : G 到對邊中點 = <b>2 : 1</b></td></tr>
+        <tr><td data-l="">相關的圓</td><td data-l="外心 O">外接圓圓心</td><td data-l="內心 I">內切圓圓心</td><td data-l="重心 G">—</td></tr>
+        <tr><td data-l="">位置</td><td data-l="外心 O">銳角：內部／直角：斜邊中點／鈍角：外部</td><td data-l="內心 I">一定在內部</td><td data-l="重心 G">一定在內部</td></tr>
+        <tr><td data-l="">角度</td><td data-l="外心 O">∠BOC = 2∠A（∠A 銳角）<br>∠BOC = 360° − 2∠A（∠A 鈍角）</td><td data-l="內心 I">∠BIC = 90° + ½∠A</td><td data-l="重心 G">—</td></tr>
+        <tr><td data-l="">面積</td><td data-l="外心 O">—</td><td data-l="內心 I">三小塊比 = 三邊比；△ = ½ r × 周長</td><td data-l="重心 G">三塊各 ⅓、六塊各 ⅙</td></tr>
+        <tr><td data-l="">特殊</td><td data-l="外心 O">直角：R = 斜邊 ÷ 2</td><td data-l="內心 I">直角：r = (兩股和 − 斜邊) ÷ 2</td><td data-l="重心 G">直角：OG = 斜邊 ÷ 6</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">正三角形：三心合一；等腰三角形：三心共線（都在底邊的高上）。</div>
+  </div>
+</section>
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=(x,y)=>({x,y}),add=(a,b)=>P(a.x+b.x,a.y+b.y),sub=(a,b)=>P(a.x-b.x,a.y-b.y),mul=(a,k)=>P(a.x*k,a.y*k);
+const len=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid=(a,b)=>P((a.x+b.x)/2,(a.y+b.y)/2);
+const norm=v=>{const l=Math.hypot(v.x,v.y)||1;return P(v.x/l,v.y/l)};
+const cen=(...p)=>P(p.reduce((s,q)=>s+q.x,0)/p.length,p.reduce((s,q)=>s+q.y,0)/p.length);
+const ang=(v,a,b)=>{const u=sub(a,v),w=sub(b,v);const c=(u.x*w.x+u.y*w.y)/(Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y));return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI};
+const area=(a,b,c)=>Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))/2;
+const polyA=ps=>Math.abs(ps.reduce((s,p,i)=>{const q=ps[(i+1)%ps.length];return s+p.x*q.y-q.x*p.y},0))/2;
+const circum=(A,B,C)=>{const d=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));const a2=A.x*A.x+A.y*A.y,b2=B.x*B.x+B.y*B.y,c2=C.x*C.x+C.y*C.y;return P((a2*(B.y-C.y)+b2*(C.y-A.y)+c2*(A.y-B.y))/d,(a2*(C.x-B.x)+b2*(A.x-C.x)+c2*(B.x-A.x))/d)};
+const incen=(A,B,C)=>{const a=len(B,C),b=len(C,A),c=len(A,B),s=a+b+c;return P((a*A.x+b*B.x+c*C.x)/s,(a*A.y+b*B.y+c*C.y)/s)};
+const foot=(p,a,b)=>{const d=sub(b,a),t=((p.x-a.x)*d.x+(p.y-a.y)*d.y)/(d.x*d.x+d.y*d.y);return add(a,mul(d,t))};
+const inter=(p1,p2,p3,p4)=>{const d=(p1.x-p2.x)*(p3.y-p4.y)-(p1.y-p2.y)*(p3.x-p4.x);const t=((p1.x-p3.x)*(p3.y-p4.y)-(p1.y-p3.y)*(p3.x-p4.x))/d;return P(p1.x+t*(p2.x-p1.x),p1.y+t*(p2.y-p1.y))};
+const crs=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+const segX=(p1,p2,p3,p4)=>crs(p1,p2,p3)*crs(p1,p2,p4)<0&&crs(p3,p4,p1)*crs(p3,p4,p2)<0;
+const U=40,f=(x,d=1)=>{const k=10**d;const r=Math.round(x*k)/k;return String(Object.is(r,-0)?0:r)},dg=x=>f(x)+'°';
+const n1=x=>x.toFixed(1),ol=s=>`<span class="ol">${s}</span>`;
+const L=(a,b,c='')=>`<line x1="${n1(a.x)}" y1="${n1(a.y)}" x2="${n1(b.x)}" y2="${n1(b.y)}" class="${c}"/>`;
+const CI=(o,r,c='')=>`<circle cx="${n1(o.x)}" cy="${n1(o.y)}" r="${n1(r)}" class="${c}"/>`;
+const TX=(p,s,c='')=>`<text x="${n1(p.x)}" y="${n1(p.y)}" class="${c}">${s}</text>`;
+const PG=(ps,c='')=>`<polygon points="${ps.map(p=>n1(p.x)+','+n1(p.y)).join(' ')}" class="${c}"/>`;
+const PATH=(ps,c='')=>`<path d="M${ps.map(p=>n1(p.x)+' '+n1(p.y)).join('L')}" class="${c}"/>`;
+const HD=(p,i)=>`<g data-h="${i}" class="hd"><circle cx="${n1(p.x)}" cy="${n1(p.y)}" r="20" class="hit"/><circle cx="${n1(p.x)}" cy="${n1(p.y)}" r="7" class="knob"/></g>`;
+const DOT=(p,c='')=>CI(p,5,'dot '+c);
+const lab=(p,o,s,c='',d=20)=>TX(add(add(p,mul(norm(sub(p,o)),d)),P(0,6)),s,c);
+const arc=(v,a,b,r,c='')=>{const u=norm(sub(a,v)),w=norm(sub(b,v)),s=add(v,mul(u,r)),e=add(v,mul(w,r)),cr=u.x*w.y-u.y*w.x;return `<path d="M${n1(s.x)} ${n1(s.y)}A${r} ${r} 0 0 ${cr>0?1:0} ${n1(e.x)} ${n1(e.y)}" class="${c}"/>`};
+const sct=(v,a,b,r,c='')=>{const u=norm(sub(a,v)),w=norm(sub(b,v)),s=add(v,mul(u,r)),e=add(v,mul(w,r)),cr=u.x*w.y-u.y*w.x;return `<path d="M${n1(v.x)} ${n1(v.y)}L${n1(s.x)} ${n1(s.y)}A${r} ${r} 0 0 ${cr>0?1:0} ${n1(e.x)} ${n1(e.y)}Z" class="${c}"/>`};
+const rmk=(v,a,b,c='mk',r=11)=>{const u=norm(sub(a,v)),w=norm(sub(b,v));return PATH([add(v,mul(u,r)),add(add(v,mul(u,r)),mul(w,r)),add(v,mul(w,r))],c)};
+const tick=(a,b,n,c='mk')=>{const m=mid(a,b),d=norm(sub(b,a)),q=P(-d.y,d.x);let s='';for(let k=0;k<n;k++){const o=add(m,mul(d,(k-(n-1)/2)*6));s+=L(add(o,mul(q,-7)),add(o,mul(q,7)),c)}return s};
+const amk=(v,a,b,n,c='mk',r=20)=>{let s='';for(let k=0;k<n;k++)s+=arc(v,a,b,r+k*5,c);return s};
+const far=(p,d,c)=>L(add(p,mul(d,-3000)),add(p,mul(d,3000)),c);
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+function toSvg(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());return P(r.x,r.y)}
+function drag(svg,move){let i=-1;svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(!h)return;i=+h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()});svg.addEventListener('pointermove',e=>{if(i<0)return;move(i,toSvg(svg,e))});const end=()=>{i=-1};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+function box(svg,p,m=18){const v=svg.viewBox.baseVal;return P(Math.min(v.width-m,Math.max(m,p.x)),Math.min(v.height-m,Math.max(m,p.y)))}
+function triMove(svg,get,draw,minA=2500){drag(svg,(i,p)=>{const pts=get();const q=pts.slice();q[i]=box(svg,p);if(i<3&&area(q[0],q[1],q[2])<minA)return;pts[i]=q[i];draw()})}
+function press(sel,el){$$(sel).forEach(b=>b.setAttribute('aria-pressed',b===el))}
+
+/* ---------- tabs ---------- */
+function show(t){$$('.tab').forEach(x=>x.hidden=x.id!==t);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
+function route(){show(location.hash.slice(1)==='s32'?'s32':'s31')}
+window.addEventListener('hashchange',route);route();
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.tab;route()}));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})));
+$$('.blank').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+$$('[data-reveal]').forEach(btn=>btn.addEventListener('click',()=>{const bs=[...btn.closest('section').querySelectorAll('.blank')];const all=bs.every(x=>x.classList.contains('on'));bs.forEach(x=>x.classList.toggle('on',!all))}));
+
+/* ---------- 3-1 ① 分析流程 ---------- */
+const flows=[
+ {k:'兩線段相等',c:['<em>結論</em>兩條線段相等','把這兩條線段看成某兩個三角形的「對應邊」','證明這兩個三角形全等','湊齊一組全等條件：SSS／SAS／ASA／AAS／RHS','<em>已知</em>題目條件＋隱藏條件（公用邊、對頂角、等量加減）'],alt:'其他路線：等腰三角形兩腰相等、中垂線上的點到兩端等距、角平分線上的點到兩邊等距、平行四邊形對邊相等。'},
+ {k:'兩角相等',c:['<em>結論</em>兩個角相等','把它們看成兩個三角形的「對應角」','證明這兩個三角形全等（或相似）','湊齊全等條件，或相似條件 AA／SAS／SSS','<em>已知</em>題目條件＋隱藏條件（公用角、對頂角、直角）'],alt:'其他路線：平行線的同位角、內錯角；等腰三角形兩底角相等；角平分線；對頂角相等。'},
+ {k:'兩線平行',c:['<em>結論</em>兩條直線平行','找一組同位角相等、內錯角相等、或同側內角互補','這組角相等常由「全等」或「角度計算」得到','<em>已知</em>題目條件'],alt:'其他路線：平行四邊形的對邊；三角形兩邊中點連線平行第三邊；兩直線都平行於第三條直線。'},
+ {k:'兩線垂直',c:['<em>結論</em>兩條直線垂直','證明它們的夾角是 90°','常見做法：證兩鄰角相等，而兩鄰角和為 180°，所以各為 90°','兩鄰角相等常來自三角形全等','<em>已知</em>題目條件'],alt:'其他路線：等腰三角形頂角平分線＝底邊中線＝底邊上的高；中垂線；菱形、正方形的對角線互相垂直。'},
+ {k:'平行四邊形',c:['<em>結論</em>四邊形是平行四邊形','選一個判別法：兩組對邊平行／兩組對邊相等／一組對邊平行且相等／對角線互相平分／兩組對角相等','找出需要的邊或角的關係（常用全等）','<em>已知</em>題目條件'],alt:'技巧：已知有對角線時，先想「對角線互相平分」；已知有一組平行時，再補「這組也相等」最快。'},
+ {k:'線段成比例',c:['<em>結論</em>線段成比例（或面積比）','把它們看成兩個相似三角形的對應邊','證明兩三角形相似（AA 最常用）','找出兩組相等的角：平行線、公用角、對頂角、直角','<em>已知</em>題目條件'],alt:'其他路線：內分比性質（角平分線）；同高三角形面積比 = 底的比。'},
+ {k:'奇偶／倍數',c:['<em>結論</em>某式是偶數（或 k 的倍數）','整理成 2 ×（整數）或 k ×（整數）','展開、合併同類項、提出公因數','把已知的數翻譯成代數式（偶數 2m、奇數 2m+1…）','<em>已知</em>題目條件'],alt:'提醒：不同的數用不同字母；最後一定要說明括號裡是「整數」。'}];
+let fI=0,fDir='ana',fSt=0;
+$('#flowChips').innerHTML=flows.map((F,k)=>`<button type="button" class="chip" data-fi="${k}" aria-pressed="${k===0}">${F.k}</button>`).join('');
+function drawFlow(){const F=flows[fI];const st=fDir==='ana'?F.c:[...F.c].reverse(),n=st.length;
+ $('#flowList').innerHTML=st.map((t,k)=>(k?`<li class="arr ${k<=fSt?'on':''}">${fDir==='ana'?'↓　要得到上面，需要什麼？':'↓　所以'}</li>`:'')+`<li class="st ${k<=fSt?'on':''}">${t}</li>`).join('');
+ $('#flowHint').textContent=fDir==='ana'?'分析：從結論出發，往回找需要的條件。':'證明：把分析路線倒過來，從已知一步步寫到結論。';
+ $('#flowAlt').textContent=F.alt;$('#flowNext').disabled=fSt>=n-1}
+$$('[data-fi]').forEach(b=>b.addEventListener('click',()=>{fI=+b.dataset.fi;fSt=0;press('[data-fi]',b);drawFlow()}));
+$$('[data-fd]').forEach(b=>b.addEventListener('click',()=>{fDir=b.dataset.fd;fSt=0;press('[data-fd]',b);drawFlow()}));
+$('#flowNext').addEventListener('click',()=>{fSt++;drawFlow()});
+$('#flowAll').addEventListener('click',()=>{fSt=99;drawFlow()});
+$('#flowReset').addEventListener('click',()=>{fSt=0;drawFlow()});
+drawFlow();
+
+/* ---------- 3-1 ② 全等與相似 ---------- */
+const T0=[P(30,185),P(200,185),P(110,55)],TR=[P(30,185),P(200,185),P(30,60)];
+const tr=(T,dx)=>T.map(p=>add(p,P(dx,0))),scl=(T,k)=>T.map(p=>add(T[0],mul(sub(p,T[0]),k)));
+const sideL=(a,b,o,s)=>lab(mid(a,b),o,s,'sm i',16);
+const cg=[
+ {k:'SSS',s:'ok',d:'三組對應邊分別相等 ⇒ 全等。',m:([A,B,C])=>tick(A,B,1,'mk i')+tick(B,C,2,'mk i')+tick(C,A,3,'mk i')},
+ {k:'SAS',s:'ok',d:'兩組對應邊相等，且它們的「夾角」相等 ⇒ 全等。',m:([A,B,C])=>tick(A,B,1,'mk i')+tick(A,C,2,'mk i')+amk(A,B,C,1,'mk i',24)},
+ {k:'ASA',s:'ok',d:'兩組對應角相等，且它們的「夾邊」相等 ⇒ 全等。',m:([A,B,C])=>amk(A,B,C,1,'mk i',24)+tick(A,B,1,'mk i')+amk(B,A,C,2,'mk i',22)},
+ {k:'AAS',s:'ok',d:'兩組對應角相等，再加上其中一角的「對邊」相等 ⇒ 全等（內角和 180° 使第三角也相等，等同 ASA）。',m:([A,B,C])=>amk(A,B,C,1,'mk i',24)+amk(B,A,C,2,'mk i',22)+tick(B,C,1,'mk i')},
+ {k:'RHS',s:'ok',d:'直角三角形中，斜邊與一股對應相等 ⇒ 全等。只限直角三角形。',rt:1,m:([A,B,C])=>rmk(A,B,C,'mk i',14)+tick(B,C,2,'mk i')+tick(A,B,1,'mk i')},
+ {k:'SSA',s:'no',d:'兩邊＋「非夾角」不保證全等：同樣的 AB、∠A、BC，C 點可能落在兩個不同位置（右圖虛線圓與射線有兩個交點）。'},
+ {k:'AAA',s:'no',d:'三個角都相等，只能保證形狀相同（相似），大小可以不一樣。'},
+ {k:'AA 相似',s:'sim',d:'兩組對應角相等 ⇒ 相似（第三角自動相等）。'},
+ {k:'SAS 相似',s:'sim',d:'兩組對應邊成比例（都是 k 倍），且夾角相等 ⇒ 相似。'},
+ {k:'SSS 相似',s:'sim',d:'三組對應邊都成比例 ⇒ 相似。'}];
+$('#cgChips').innerHTML=cg.map((c,k)=>`<button type="button" class="chip" data-cg="${k}" aria-pressed="${k===0}">${c.k}</button>`).join('');
+const nm=(T,ns)=>{const o=cen(...T);return T.map((p,k)=>lab(p,o,ns[k])).join('')};
+function drawCg(i){const c=cg[i];let s='';
+ if(c.s==='ok'){const T=c.rt?TR:T0,T2=tr(T,230);s+=PG(T,'tri')+PG(T2,'tri')+c.m(T)+c.m(T2)+nm(T,['A','B','C'])+nm(T2,['D','E','F'])}
+ else if(c.k==='SSA'){const A=P(20,195),B=P(190,195),d=P(Math.cos(Math.PI/6),-Math.sin(Math.PI/6)),r=110,pj=170*d.x,ds=Math.sqrt(pj*pj-(170*170-r*r)),C1=add(A,mul(d,pj-ds)),C2=add(A,mul(d,pj+ds));
+  [[A,B,C1,0],[A,B,C2,240]].forEach(([a,b,cc,dx])=>{const T=tr([a,b,cc],dx);const ray=add(T[0],mul(d,240));s+=L(T[0],ray,'aux')+CI(T[1],r,'cc i')+PG(T,'tri')+amk(T[0],T[1],T[2],1,'mk i',28)+tick(T[0],T[1],1,'mk i')+tick(T[1],T[2],2,'mk i')+nm(T,['A','B','C'])})}
+ else{const k=.62,T1=scl(T0,k),T2=tr(T0,200);
+  s+=PG(T1,'tri')+PG(T2,'tri')+nm(T1,['A','B','C'])+nm(T2,['D','E','F']);
+  [T1,T2].forEach((T,j)=>{const [A,B,C]=T,o=cen(A,B,C),K=j?'k':'';
+   if(c.k==='AAA')s+=amk(A,B,C,1,'mk i',18)+amk(B,A,C,2,'mk i',16)+amk(C,A,B,3,'mk i',14);
+   if(c.k==='AA 相似')s+=amk(A,B,C,1,'mk i',18)+amk(B,A,C,2,'mk i',16);
+   if(c.k==='SAS 相似')s+=amk(A,B,C,1,'mk i',20)+sideL(A,B,o,K+'c')+sideL(A,C,o,K+'b');
+   if(c.k==='SSS 相似')s+=sideL(A,B,o,K+'c')+sideL(A,C,o,K+'b')+sideL(B,C,o,K+'a')})}
+ $('#figCg').innerHTML=s;
+ const badge={ok:'✓ 可判定全等',no:'✗ 不能判定全等',sim:'∼ 判定相似'}[c.s];
+ $('#cgInfo').innerHTML=kv(c.k,badge)+`<p style="margin:6px 4px">${c.d}</p>`}
+$$('[data-cg]').forEach(b=>b.addEventListener('click',()=>{press('[data-cg]',b);drawCg(+b.dataset.cg)}));
+drawCg(0);
+
+/* ---------- 3-1 ③ 平行線 ---------- */
+let pT='co',pK=0;const pairs={co:[[1,5],[2,6],[3,7],[4,8]],alt:[[3,5],[4,6]],same:[[3,6],[4,5]]};
+function drawP(){const th=+$('#th').value,t=th*Math.PI/180;$('#thv').textContent=th+'°';
+ const y1=95,y2=215,cx=260,cy=155,dir=P(Math.cos(t),-Math.sin(t)),X1=P(cx+(cy-y1)/Math.tan(t),y1),X2=P(cx+(cy-y2)/Math.tan(t),y2);
+ const R=P(1,0),Lf=P(-1,0),Dn=mul(dir,-1),rays=[[R,dir],[dir,Lf],[Lf,Dn],[Dn,R]];
+ const val=k=>k%2?th:180-th;const pr=pairs[pT][pK%pairs[pT].length];
+ let s=L(P(0,y1),P(520,y1),'seg')+L(P(0,y2),P(520,y2),'seg')+far(P(cx,cy),dir,'seg')+TX(P(500,y1-10),'L','mu')+TX(P(500,y2-10),'M','mu');
+ for(let k=1;k<=8;k++){const X=k<=4?X1:X2,[a,b]=rays[(k-1)%4],on=pr.includes(k),cls=on?(pr.indexOf(k)?'sct p2':'sct p1'):'';
+  if(on)s+=sct(X,add(X,a),add(X,b),30,pT==='same'?'sct '+(pr.indexOf(k)?'p2':'p1'):'sct p1');
+  s+=TX(add(add(X,mul(norm(add(a,b)),46)),P(0,6)),on?`∠${k}`:String(k),on?'':'sm mu')}
+ $('#figP').innerHTML=s;
+ const [p,q]=pr;const nmT={co:'同位角',alt:'內錯角',same:'同側內角'}[pT];
+ $('#pInfo').innerHTML=pT==='same'?kv(`∠${p} + ∠${q}`,`${val(p)}° + ${val(q)}° = 180°（同側內角互補）`):kv(`∠${p} 與 ∠${q}`,`${val(p)}° = ${val(q)}°（${nmT}相等）`)}
+$$('[data-pt]').forEach(b=>b.addEventListener('click',()=>{pT=b.dataset.pt;pK=0;press('[data-pt]',b);drawP()}));
+$('#pNext').addEventListener('click',()=>{pK++;drawP()});$('#th').addEventListener('input',drawP);drawP();
+
+/* ---------- 3-1 ④ 中垂線、角平分線 ---------- */
+let pm=P(150,70);
+function drawM(){const A=P(50,210),B=P(250,210),M=P(150,210),o=P(150,240);
+ let s=L(P(150,8),P(150,252),'pb')+rmk(M,B,P(150,0),'mk o',10)+L(A,B,'seg')+tick(A,M,1)+tick(M,B,1)+L(pm,A,'rad i')+L(pm,B,'rad i');
+ s+=TX(add(mid(pm,A),P(-16,0)),f(len(pm,A)/U),'sm i')+TX(add(mid(pm,B),P(16,0)),f(len(pm,B)/U),'sm i');
+ s+=DOT(A)+DOT(B)+TX(P(A.x,A.y+26),'A')+TX(P(B.x,B.y+26),'B')+TX(P(M.x+14,M.y+26),'M','sm mu')+TX(P(pm.x+16,pm.y-8),'P','i')+HD(pm,0);
+ $('#figM').innerHTML=s;$('#mInfo').innerHTML=kv(ol('PA'),f(len(pm,A)/U))+kv(ol('PB'),f(len(pm,B)/U))}
+drag($('#figM'),(i,p)=>{pm=P(150,Math.max(20,Math.min(192,p.y)));drawM()});drawM();
+let bt=170;
+function drawB(){const O=P(36,228),d1=P(1,0),a2=52*Math.PI/180,d2=P(Math.cos(a2),-Math.sin(a2)),db=norm(add(d1,d2)),Pp=add(O,mul(db,bt)),F1=foot(Pp,O,add(O,d1)),F2=foot(Pp,O,add(O,d2));
+ let s=L(O,add(O,mul(d1,400)),'seg')+L(O,add(O,mul(d2,400)),'seg')+L(O,add(O,mul(db,400)),'bis')+arc(O,add(O,d1),Pp,34,'mk i')+arc(O,Pp,add(O,d2),40,'mk i');
+ s+=L(Pp,F1,'rad o')+L(Pp,F2,'rad o')+rmk(F1,O,Pp,'mk o',9)+rmk(F2,O,Pp,'mk o',9);
+ s+=TX(add(mid(Pp,F1),P(18,4)),f(len(Pp,F1)/U),'sm o')+TX(add(mid(Pp,F2),P(-6,-12)),f(len(Pp,F2)/U),'sm o');
+ s+=TX(P(O.x,O.y+24),'O')+TX(P(276,O.y+24),'A','mu')+TX(add(O,mul(d2,236)),'B','mu')+TX(P(Pp.x+18,Pp.y+4),'P','i')+HD(Pp,0);
+ $('#figB').innerHTML=s;$('#bInfo').innerHTML=kv('P 到 '+ol('OA'),f(len(Pp,F1)/U))+kv('P 到 '+ol('OB'),f(len(Pp,F2)/U))}
+drag($('#figB'),(i,p)=>{const O=P(36,228),db=norm(add(P(1,0),P(Math.cos(52*Math.PI/180),-Math.sin(52*Math.PI/180))));bt=Math.max(60,Math.min(225,(p.x-O.x)*db.x+(p.y-O.y)*db.y));drawB()});drawB();
+
+/* ---------- 3-1 ⑤ 特殊四邊形 ---------- */
+const qs=['平行四邊形','長方形','菱形','正方形','箏形','等腰梯形'];
+const qp=[['兩組對邊平行','yyyyn','一組'],['兩組對邊相等','yyyy','鄰邊相等','一組（兩腰）'],['兩組對角相等','yyyy','一組','n'],['對角線互相平分','yyyynn'],['對角線等長','nynyny'],['對角線互相垂直','nnyyyn'],['對角線平分頂角','nnyy','一條','n'],['四個角都是直角','nynynn'],['四邊等長','nnyynn']];
+const cell=v=>v==='y'?'<td class="y">✓</td>':v==='n'?'<td class="n">✗</td>':`<td class="p">${v}</td>`;
+const qRows=qp.map(r=>{const v=[...r[1]];for(let k=2;k<r.length;k++)v.push(r[k]);return [r[0],v.slice(0,6)]});
+let qSel=0;
+const qShape=[[P(60,150),P(190,150),P(220,50),P(90,50)],[P(40,150),P(200,150),P(200,50),P(40,50)],[P(120,180),P(200,100),P(120,20),P(40,100)],[P(70,160),P(190,160),P(190,40),P(70,40)],[P(120,185),P(190,85),P(120,30),P(50,85)],[P(30,160),P(210,160),P(165,50),P(75,50)]];
+const qNote=['兩組對邊平行的四邊形。','四個角都是直角的平行四邊形。','四邊等長的平行四邊形。','既是長方形又是菱形。','兩組「鄰邊」分別相等，一條對角線是另一條的中垂線。','一組對邊平行、兩腰相等；同一底的兩底角相等。'];
+function drawQt(){$('#qt').innerHTML='<thead><tr><th>性質</th>'+qs.map((q,k)=>`<th><button type="button" data-q="${k}" aria-pressed="${k===qSel}">${q}</button></th>`).join('')+'</tr></thead><tbody>'+qRows.map(([n,v])=>`<tr><td>${n}</td>${v.map((x,k)=>cell(x).replace('<td',k===qSel?'<td data-s="1"':'<td')).join('')}</tr>`).join('')+'</tbody>';
+ $$('#qt td[data-s]').forEach(t=>t.classList.add('on'));
+ $$('[data-q]').forEach(b=>b.addEventListener('click',()=>{qSel=+b.dataset.q;drawQt()}));
+ const S=qShape[qSel];$('#figQs').innerHTML=PG(S,'tri')+L(S[0],S[2],'aux')+L(S[1],S[3],'aux')+TX(P(120,196),qs[qSel],'sm');$('#qNote').textContent=qNote[qSel]}
+drawQt();
+
+/* ---------- 3-1 ⑥ 中點連線、梯形 ---------- */
+let pq=[P(120,50),P(60,270),P(390,300),P(420,80)];
+function drawQ(){const [A,B,C,D]=pq,E=mid(A,B),F=mid(B,C),G=mid(C,D),H=mid(D,A),o=cen(A,B,C,D),M=[E,F,G,H];
+ let s=PG(M,'fq')+PG(pq,'tri')+L(A,C,'aux')+L(B,D,'aux')+PG(M,'mq')+M.map(p=>DOT(p,'o')).join('')+['E','F','G','H'].map((n,k)=>lab(M[k],o,n,'o',18)).join('')+['A','B','C','D'].map((n,k)=>lab(pq[k],o,n)).join('')+pq.map(HD).join('');
+ $('#figQ').innerHTML=s;const pe=len(E,F)+len(F,G)+len(G,H)+len(H,E);
+ $('#qInfo').innerHTML=kv(ol('EF')+' 與 '+ol('AC'),`${f(len(E,F)/U)} = ½ × ${f(len(A,C)/U)}`)+kv(ol('HG')+' 與 '+ol('AC'),`${f(len(H,G)/U)} = ½ × ${f(len(A,C)/U)}`)+kv('EFGH 面積 : ABCD 面積',`${f(polyA(M)/U/U)} : ${f(polyA(pq)/U/U)} = 1 : 2`)+kv('EFGH 周長',`${f(pe/U)} = ${ol('AC')} + ${ol('BD')} = ${f((len(A,C)+len(B,D))/U)}`)}
+drag($('#figQ'),(i,p)=>{const q=pq.slice();q[i]=box($('#figQ'),p);if(segX(q[0],q[1],q[2],q[3])||segX(q[1],q[2],q[3],q[0])||polyA(q)<4000)return;pq=q;drawQ()});drawQ();
+function drawTz(){const ad=+$('#tAD').value,bc=+$('#tBC').value,h=4;$('#tADv').textContent=ad;$('#tBCv').textContent=bc;
+ const x0=(bc-ad)/2+.9,A=P(x0,h),D=P(x0+ad,h),B=P(0,0),C=P(bc,0),xmin=Math.min(0,x0),xmax=Math.max(bc,x0+ad),k=Math.min(560/(xmax-xmin),250/h),off=(640-(xmax-xmin)*k)/2;
+ const T=p=>P(off+(p.x-xmin)*k,295-p.y*k);const E=mid(A,B),F=mid(D,C),M=mid(B,D),N=mid(A,C);const [a,b,c,d,e,ff,m,n]=[A,B,C,D,E,F,M,N].map(T),o=cen(a,b,c,d);
+ let s=PG([a,b,c,d],'tri')+L(a,c,'aux')+L(b,d,'aux')+L(e,ff,'par')+L(m,n,'hl')+tick(a,e,1)+tick(e,b,1)+tick(d,ff,2)+tick(ff,c,2)+DOT(e)+DOT(ff)+DOT(m,'i')+DOT(n,'i');
+ s+=lab(a,o,'A')+lab(b,o,'B')+lab(c,o,'C')+lab(d,o,'D')+TX(P(e.x-18,e.y+5),'E')+TX(P(ff.x+18,ff.y+5),'F')+TX(P(m.x,m.y-12),'M','sm i')+TX(P(n.x,n.y-12),'N','sm i');
+ $('#figTz').innerHTML=s;
+ $('#tzInfo').innerHTML=kv('中線 '+ol('EF'),`${f(len(E,F),2)} = (${ad} + ${bc}) ÷ 2`)+kv('對角線中點連線 '+ol('MN'),`${f(len(M,N),2)} = |${bc} − ${ad}| ÷ 2`)+kv('位置','M、N 都在中線 EF 上')}
+$('#tAD').addEventListener('input',drawTz);$('#tBC').addEventListener('input',drawTz);drawTz();
+
+/* ---------- 3-1 ⑦ 內分比 ---------- */
+let pr=[P(170,50)];const RB=P(50,250),RC=P(430,250);
+function drawR(){const A=pr[0],c=len(A,RB),b=len(A,RC),D=add(RB,mul(sub(RC,RB),c/(b+c))),o=cen(A,RB,RC);
+ let s=PG([A,RB,RC],'tri')+L(A,D,'bis')+arc(A,RB,D,32,'mk i')+arc(A,D,RC,32,'mk i')+tick(A,D,0)+DOT(D,'i');
+ s+=TX(P(RB.x,RB.y+26),'B')+TX(P(RC.x,RC.y+26),'C')+TX(P(D.x,D.y+26),'D','i')+lab(A,o,'A',' ',22);
+ s+=TX(P(mid(RB,D).x,RB.y-10),f(len(RB,D)/U),'sm o')+TX(P(mid(D,RC).x,RB.y-10),f(len(D,RC)/U),'sm o')+lab(mid(A,RB),o,f(c/U),'sm',16)+lab(mid(A,RC),o,f(b/U),'sm',16)+HD(A,0);
+ $('#figR').innerHTML=s;
+ $('#rInfo').innerHTML=kv(ol('AB')+' : '+ol('AC'),`${f(c/U)} : ${f(b/U)}　（比值 ${f(c/b,3)}）`)+kv(ol('BD')+' : '+ol('CD'),`${f(len(RB,D)/U)} : ${f(len(D,RC)/U)}　（比值 ${f(len(RB,D)/len(D,RC),3)}）`)}
+drag($('#figR'),(i,p)=>{const q=box($('#figR'),p);if(q.y>205)return;pr[0]=q;drawR()});drawR();
+
+/* ---------- 3-1 ⑧ 奇偶 ---------- */
+const AR={'+':{ee:['2m + 2n','2(m + n)','e'],eo:['2m + (2n + 1)','2(m + n) + 1','o'],oe:['(2m + 1) + 2n','2(m + n) + 1','o'],oo:['(2m + 1) + (2n + 1)','2(m + n + 1)','e']},
+ '−':{ee:['2m − 2n','2(m − n)','e'],eo:['2m − (2n + 1)','2(m − n − 1) + 1','o'],oe:['(2m + 1) − 2n','2(m − n) + 1','o'],oo:['(2m + 1) − (2n + 1)','2(m − n)','e']},
+ '×':{ee:['2m · 2n','2(2mn)','e'],eo:['2m(2n + 1)','4mn + 2m = 2(2mn + m)','e'],oe:['(2m + 1) · 2n','4mn + 2n = 2(2mn + n)','e'],oo:['(2m + 1)(2n + 1)','4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1','o']}};
+function drawAlg(){const a=$('#aP').value,b=$('#bP').value,op=$('#op').value,[x,y,r]=AR[op][a+b];const ra=a==='e'?'2m':'2m + 1',rb=b==='e'?'2n':'2n + 1';
+ $('#alg').innerHTML=`設 <span class="m">a = ${ra}</span>，<span class="m">b = ${rb}</span>（m、n 為整數）<br><span class="m">a ${op} b = ${x}</span><br><span class="m">　　　= ${y}</span><br>因為括號內是整數，所以 a ${op} b 是 <span class="res">${r==='e'?'偶數':'奇數'}</span>`}
+['#aP','#bP','#op'].forEach(s=>$(s).addEventListener('change',drawAlg));drawAlg();
+
+/* ---------- 3-2 ① 外心 ---------- */
+const preO={acute:[P(300,70),P(130,330),P(500,330)],right:[P(240,88.8),P(140,250),P(500,250)],obtuse:[P(290,70),P(170,150),P(470,150)]};
+let pO=preO.acute.map(p=>({...p}));
+function drawO(){const [A,B,C]=pO,O=circum(A,B,C),R=len(O,A),o=cen(A,B,C),aA=ang(A,B,C),aB=ang(B,A,C),aC=ang(C,A,B);
+ let s=CI(O,R,'cc o');
+ [[A,B],[B,C],[C,A]].forEach(([p,q])=>{const m=mid(p,q),d=norm(sub(q,p)),n=P(-d.y,d.x);s+=far(m,n,'pb')+rmk(m,q,add(m,n),'mk o',9)+tick(p,m,1,'mk o')+tick(m,q,1,'mk o')});
+ s+=PG([A,B,C],'tri')+L(O,A,'rad o')+L(O,B,'rad o')+L(O,C,'rad o')+arc(A,B,C,28,'am i')+arc(O,B,C,24,'am o');
+ s+=DOT(O,'o')+TX(add(O,P(16,-10)),'O','o')+['A','B','C'].map((n,k)=>lab(pO[k],o,n)).join('')+pO.map(HD).join('');
+ $('#figO').innerHTML=s;
+ const as=[aA,aB,aC],mx=Math.max(...as),k=as.indexOf(mx),ns=['A','B','C'];let type,pos;
+ if(Math.abs(mx-90)<1){type='直角三角形（∠'+ns[k]+' ≈ 90°）';pos='在斜邊 '+ol(ns.filter((_,j)=>j!==k).join(''))+' 的中點上'}
+ else if(mx<90){type='銳角三角形';pos='在三角形內部'}else{type='鈍角三角形（∠'+ns[k]+' 是鈍角）';pos='在三角形外部'}
+ const boc=Math.abs(aA-90)<1?'180°（O 在 '+ol('BC')+' 上）':aA<90?`${dg(ang(O,B,C))} ＝ 2 × ${dg(aA)}`:`${dg(ang(O,B,C))} ＝ 360° − 2 × ${dg(aA)}`;
+ $('#oInfo').innerHTML=kv('三角形',type)+kv('外心位置',pos)+kv(`${ol('OA')} = ${ol('OB')} = ${ol('OC')}`,`${f(len(O,A)/U)} = ${f(len(O,B)/U)} = ${f(len(O,C)/U)}`)+kv('∠A',dg(aA))+kv('∠BOC',boc)}
+triMove($('#figO'),()=>pO,drawO);
+$$('[data-po]').forEach(b=>b.addEventListener('click',()=>{pO=preO[b.dataset.po].map(p=>({...p}));press('[data-po]',b);drawO()}));drawO();
+
+/* ---------- 3-2 ② 內心 ---------- */
+let pI=[P(110,375),P(565,375),P(250,75)];
+function drawI(){const [A,B,C]=pI,I=incen(A,B,C),a=len(B,C),b=len(C,A),c=len(A,B),per=a+b+c,S=area(A,B,C),r=2*S/per,o=cen(A,B,C);
+ const D=foot(I,B,C),E=foot(I,C,A),F=foot(I,A,B),tA=$('#tArea').checked,tT=$('#tTan').checked,tP=$('#tPar').checked;
+ let s='';if(tA)s+=PG([A,B,I],'fa')+PG([B,C,I],'fb')+PG([C,A,I],'fc');
+ let J,K;if(tP){const d=sub(B,A);J=inter(I,add(I,d),A,C);K=inter(I,add(I,d),B,C);s+=PG([C,J,K],'fp')}
+ s+=PG([A,B,C],'tri');
+ const Xa=add(B,mul(sub(C,B),c/(c+b))),Xb=add(C,mul(sub(A,C),a/(a+c))),Xc=add(A,mul(sub(B,A),b/(b+a)));
+ s+=L(A,Xa,'bis')+L(B,Xb,'bis')+L(C,Xc,'bis')+CI(I,r,'cc i')+L(I,D,'rad i')+L(I,E,'rad i')+L(I,F,'rad i')+rmk(D,C,I,'mk i',8)+rmk(E,A,I,'mk i',8)+rmk(F,B,I,'mk i',8);
+ if(tT){s+=L(A,F,'tg t1')+L(A,E,'tg t1')+L(B,F,'tg t2')+L(B,D,'tg t2')+L(C,D,'tg t3')+L(C,E,'tg t3');
+  [[A,F,'o'],[A,E,'o'],[B,F,'i'],[B,D,'i'],[C,D,'g'],[C,E,'g']].forEach(([p,q,cl])=>s+=lab(mid(p,q),o,f(len(p,q)/U),'sm '+cl,16))}
+ if(tA){[[A,B],[B,C],[C,A]].forEach(([p,q])=>s+=TX(add(cen(p,q,I),P(0,5)),f(area(p,q,I)/U/U),'sm'))}
+ if(tP)s+=L(J,K,'par')+DOT(J)+DOT(K)+lab(J,o,'J')+lab(K,o,'K');
+ s+=[D,E,F].map(p=>DOT(p)).join('')+lab(D,o,'D','sm',16)+lab(E,o,'E','sm',16)+lab(F,o,'F','sm',16);
+ s+=DOT(I,'i')+TX(add(I,P(16,-10)),'I','i')+['A','B','C'].map((n,k)=>lab(pI[k],o,n)).join('')+pI.map(HD).join('');
+ $('#figI').innerHTML=s;
+ const aA=ang(A,B,C),aB=ang(B,A,C),aC=ang(C,A,B);
+ let h=kv('∠BIC',`${dg(ang(I,B,C))} ＝ 90° + ½ × ${dg(aA)}`)+kv('∠AIC',`${dg(ang(I,A,C))} ＝ 90° + ½ × ${dg(aB)}`)+kv('∠AIB',`${dg(ang(I,A,B))} ＝ 90° + ½ × ${dg(aC)}`)
+  +kv(`${ol('ID')} = ${ol('IE')} = ${ol('IF')} = r`,`${f(len(I,D)/U,2)} = ${f(len(I,E)/U,2)} = ${f(len(I,F)/U,2)}`)
+  +kv('△ABC 面積',`${f(S/U/U,2)} ＝ ½ × ${f(r/U,2)} × ${f(per/U,2)}（½ × r × 周長）`);
+ if(tA)h+=kv('△ABI : △BCI : △ACI',`${f(area(A,B,I)/U/U)} : ${f(area(B,C,I)/U/U)} : ${f(area(C,A,I)/U/U)}`)+kv(`${ol('AB')} : ${ol('BC')} : ${ol('AC')}`,`${f(c/U)} : ${f(a/U)} : ${f(b/U)}`);
+ if(tT)h+=kv(`${ol('AE')} = ${ol('AF')}`,`${f(len(A,E)/U,2)} ＝ (${f(c/U,2)} + ${f(b/U,2)} − ${f(a/U,2)}) ÷ 2`)+kv(`${ol('BD')} = ${ol('BF')}`,`${f(len(B,D)/U,2)}`)+kv(`${ol('CD')} = ${ol('CE')}`,`${f(len(C,D)/U,2)}`);
+ if(tP)h+=kv(`${ol('AJ')} = ${ol('JI')}`,`${f(len(A,J)/U,2)} = ${f(len(J,I)/U,2)}`)+kv(`${ol('BK')} = ${ol('KI')}`,`${f(len(B,K)/U,2)} = ${f(len(K,I)/U,2)}`)+kv('△CJK 周長',`${f((len(C,J)+len(J,K)+len(K,C))/U,2)} ＝ ${ol('AC')} + ${ol('BC')} ＝ ${f((a+b)/U,2)}`);
+ $('#iInfo').innerHTML=h}
+triMove($('#figI'),()=>pI,drawI);['#tArea','#tTan','#tPar'].forEach(s=>$(s).addEventListener('change',drawI));drawI();
+
+/* ---------- 3-2 ③ 重心 ---------- */
+let pG=[P(300,60),P(90,385),P(565,385),P(400,320)];
+function drawG(){const [A,B,C,Pp]=pG,G=cen(A,B,C),D=mid(B,C),E=mid(A,C),F=mid(A,B),S=area(A,B,C),md=document.querySelector('input[name=gA]:checked').value,pin=$('#tPin').checked;
+ let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--g)"/></marker></defs>';
+ const six=[[A,F],[F,B],[B,D],[D,C],[C,E],[E,A]];
+ if(md==='6')six.forEach((t,k)=>s+=PG([t[0],t[1],G],k%2?'f6b':'f6a'));
+ if(md==='3')s+=PG([A,B,G],'fa')+PG([B,C,G],'fb')+PG([C,A,G],'fc');
+ s+=PG([A,B,C],'tri')+L(A,D,'med')+L(B,E,'med')+L(C,F,'med')+tick(B,D,1)+tick(D,C,1)+tick(A,E,2)+tick(E,C,2)+tick(A,F,3)+tick(F,B,3);
+ if(md==='6')six.forEach(t=>s+=TX(add(cen(t[0],t[1],G),P(0,5)),f(area(t[0],t[1],G)/U/U),'sm'));
+ if(md==='3')[[A,B],[B,C],[C,A]].forEach(([p,q])=>s+=TX(add(cen(p,q,G),P(0,5)),f(area(p,q,G)/U/U),'sm'));
+ s+=[D,E,F].map(p=>DOT(p)).join('')+lab(D,G,'D')+lab(E,G,'E')+lab(F,G,'F')+DOT(G,'g')+TX(add(G,P(16,-10)),'G','g');
+ s+=['A','B','C'].map((n,k)=>lab(pG[k],G,n)).join('')+pG.slice(0,3).map(HD).join('');
+ if(pin){const dd=len(Pp,G);if(dd>14)s+=`<line x1="${n1(Pp.x)}" y1="${n1(Pp.y)}" x2="${n1(Pp.x+(G.x-Pp.x)*(1-10/dd))}" y2="${n1(Pp.y+(G.y-Pp.y)*(1-10/dd))}" class="arw" marker-end="url(#ah)"/>`;
+  s+=`<path class="pin" d="M${n1(Pp.x)} ${n1(Pp.y)}l-10 22h20z"/>`+TX(P(Pp.x,Pp.y+40),'支點','sm')+HD(Pp,3)}
+ $('#figG').innerHTML=s;
+ let h=kv(`${ol('AG')} : ${ol('GD')}`,`${f(len(A,G)/U,2)} : ${f(len(G,D)/U,2)} = 2 : 1`)+kv(`${ol('BG')} : ${ol('GE')}`,`${f(len(B,G)/U,2)} : ${f(len(G,E)/U,2)} = 2 : 1`)+kv(`${ol('CG')} : ${ol('GF')}`,`${f(len(C,G)/U,2)} : ${f(len(G,F)/U,2)} = 2 : 1`)+kv('△ABC 面積',f(S/U/U,2));
+ if(md==='3')h+=kv('△ABG = △BCG = △ACG',`各 ${f(S/3/U/U,2)} ＝ ⅓ △ABC`);
+ if(md==='6')h+=kv('六個小三角形',`各 ${f(S/6/U/U,2)} ＝ ⅙ △ABC`);
+ if(pin){const dd=len(Pp,G)/U;h+=kv('平衡測試',dd<.25?'平衡！支點正好頂在重心上':`會往 G 那一側傾斜（支點離重心 ${f(dd,2)}）`)}
+ $('#gInfo').innerHTML=h}
+triMove($('#figG'),()=>pG,drawG);$$('input[name=gA]').forEach(r=>r.addEventListener('change',drawG));$('#tPin').addEventListener('change',drawG);drawG();
+
+/* ---------- 3-2 ④ 特殊三角形 ---------- */
+let sMode='right';const s1=$('#s1'),s2=$('#s2');
+const cfg={right:{l1:'股 '+ol('BC'),l2:'股 '+ol('AC'),r1:[3,12,8],r2:[3,12,6]},equi:{l1:'邊長 a',r1:[2,12,6]},iso:{l1:'底 '+ol('BC'),l2:'腰 '+ol('AB')+'='+ol('AC'),r1:[2,14,10],r2:[2,14,13]}};
+function setS(m){sMode=m;const c=cfg[m];[s1.min,s1.max,s1.value]=c.r1;$('#l1').innerHTML=c.l1;$('#w2').hidden=!c.r2;if(c.r2){[s2.min,s2.max,s2.value]=c.r2;$('#l2').innerHTML=c.l2}drawS()}
+function drawS(){let a=+s1.value,b=+s2.value,A,B,C;
+ if(sMode==='right'){C=P(0,0);B=P(-a,0);A=P(0,-b)}
+ else if(sMode==='equi'){const h=a*Math.sqrt(3)/2;A=P(0,-h);B=P(-a/2,0);C=P(a/2,0)}
+ else{if(b<=a/2+.4){b=Math.ceil(a/2+.5);s2.value=b}const h=Math.sqrt(b*b-a*a/4);A=P(0,-h);B=P(-a/2,0);C=P(a/2,0)}
+ $('#s1v').textContent=a;$('#s2v').textContent=b;
+ const O=circum(A,B,C),R=len(O,A),I=incen(A,B,C),G=cen(A,B,C),AB=len(A,B),BC=len(B,C),CA=len(C,A),S=area(A,B,C),r=2*S/(AB+BC+CA);
+ const x0=Math.min(A.x,B.x,C.x,O.x-R),x1=Math.max(A.x,B.x,C.x,O.x+R),y0=Math.min(A.y,B.y,C.y,O.y-R),y1=Math.max(A.y,B.y,C.y,O.y+R),k=Math.min(584/(x1-x0),384/(y1-y0));
+ const T=p=>P(320+(p.x-(x0+x1)/2)*k,220+(p.y-(y0+y1)/2)*k);const [ta,tb,tc,to,ti,tg]=[A,B,C,O,I,G].map(T),tcen=cen(ta,tb,tc);
+ let s=CI(to,R*k,'cc o')+CI(ti,r*k,'cc i')+PG([ta,tb,tc],'tri'),h='';
+ if(sMode==='right'){s+=rmk(tc,tb,ta,'mk',13)+L(tc,to,'med')+L(to,tg,'hl')+L(ti,T(P(I.x,0)),'rad i')+TX(add(mid(ti,T(P(I.x,0))),P(10,4)),'r','sm i');
+  h=kv('斜邊 '+ol('AB'),`√(${a}² + ${b}²) = ${f(AB,2)}`)+kv('外接圓半徑 R',`${ol('AB')} ÷ 2 = ${f(R,2)}`)+kv('內切圓半徑 r',`(${b} + ${a} − ${f(AB,2)}) ÷ 2 = ${f(r,2)}`)+kv('重心到外心 '+ol('OG'),`${f(len(O,G),2)} = ${ol('AB')} ÷ 6 = ${f(AB/6,2)}`)}
+ else if(sMode==='equi'){const tD=T(mid(B,C));s+=L(to,tD,'rad i')+L(to,tb,'rad o')+L(ta,tD,'axis')+DOT(tD)+TX(P(tD.x,tD.y+24),'D','sm')+TX(add(mid(to,tD),P(12,4)),'r','sm i')+TX(add(mid(to,tb),P(0,-10)),'R','sm o');
+  h=kv('內切圓半徑 r = '+ol('OD'),`√3 × ${a} ÷ 6 = ${f(Math.sqrt(3)*a/6,2)}`)+kv('外接圓半徑 R = '+ol('OB'),`√3 × ${a} ÷ 3 = ${f(Math.sqrt(3)*a/3,2)}`)+kv('R : r','2 : 1（外接圓面積 : 內切圓面積 = 4 : 1）')+kv('結論','中垂線＝角平分線＝中線＝高 ⇒ 三心合一')}
+ else{const tD=T(P(0,0));s+=L(T(P(0,Math.min(A.y,O.y-0.1)-1)),T(P(0,Math.max(0,O.y)+1)),'axis')+DOT(tD)+TX(P(tD.x-14,tD.y+22),'D','sm');
+  h=kv('高 '+ol('AD'),f(-A.y,2))+kv('A 到外心 '+ol('AO'),f(len(A,O),2))+kv('A 到內心 '+ol('AI'),f(len(A,I),2))+kv('A 到重心 '+ol('AG'),`${f(len(A,G),2)}（= ⅔ ${ol('AD')}）`)+kv('結論',a===b?'腰 = 底，變成正三角形 ⇒ 三心合一':'O、I、G 都在 '+ol('AD')+' 上 ⇒ 三心共線')}
+ s+=lab(ta,tcen,'A')+lab(tb,tcen,'B')+lab(tc,tcen,'C');
+ if(sMode==='equi')s+=DOT(to,'g')+TX(add(to,P(0,-16)),'O = I = G');
+ else{const cs=[[to,'O','o'],[ti,'I','i'],[tg,'G','g']];cs.forEach(([p,,c])=>s+=DOT(p,c));let ly=-1e9;[...cs].sort((u,v)=>u[0].y-v[0].y).forEach(([p,n,c])=>{const y=Math.max(p.y+5,ly+19);ly=y;s+=TX(P(p.x+(sMode==='iso'?-20:18),y),n,c)})}
+ $('#figS').innerHTML=s;$('#sInfo').innerHTML=h}
+$$('[data-sm]').forEach(b=>b.addEventListener('click',()=>{press('[data-sm]',b);setS(b.dataset.sm)}));
+s1.addEventListener('input',drawS);s2.addEventListener('input',drawS);setS('right');
+/* ---------- 3-1 例題 ---------- */
+const o2=t=>t.replace(/~([A-Z]+)~/g,'<span class="ol">$1</span>');
+const fz=(ps,ns)=>{const o=cen(...ps);return ps.map((p,k)=>lab(p,o,ns[k],'',15)).join('')};
+const EX={
+ a1:{t:'用 SSS 證明兩角相等',q:'已知：四邊形 ABCD 中，~AB~ = ~AD~，~CB~ = ~CD~。<br>求證：∠B = ∠D。',
+  idea:'思路：要證 ∠B = ∠D → 找含這兩個角的三角形 → 連接 ~AC~，得到 △ABC、△ADC → ~AC~ 是公用邊，三邊都相等 → SSS。',
+  fig:()=>{const A=P(110,18),B=P(36,90),C=P(110,154),D=P(184,90);return PG([A,B,C,D],'tri')+L(A,C,'aux')+tick(A,B,1,'mk i')+tick(A,D,1,'mk i')+tick(B,C,2,'mk i')+tick(D,C,2,'mk i')+arc(B,A,C,18,'am o')+arc(D,C,A,18,'am o')+fz([A,B,C,D],['A','B','C','D'])},
+  s:[['連接 ~AC~，在 △ABC 與 △ADC 中','輔助線'],['~AB~ = ~AD~','已知'],['~CB~ = ~CD~','已知'],['~AC~ = ~AC~','公用邊'],['∴ △ABC ≅ △ADC','SSS 全等'],['∴ ∠B = ∠D','對應角相等']]},
+ a2:{t:'用 AA 相似求線段長',q:'已知：△ABC 中，~DE~ ∥ ~BC~，~AD~ = 2，~DB~ = 3，~DE~ = 4。<br>求：~BC~ 的長。',
+  idea:'思路：平行線給出同位角相等，再加上公用角 → AA 相似 → 對應邊成比例。',
+  fig:()=>{const A=P(110,16),B=P(28,152),C=P(200,152),D=add(A,mul(sub(B,A),.4)),E=add(A,mul(sub(C,A),.4)),o=cen(A,B,C);return PG([A,B,C],'tri')+L(D,E,'par')+amk(D,E,A,1,'mk i',12)+amk(B,C,A,1,'mk i',14)+DOT(D)+DOT(E)+fz([A,B,C],['A','B','C'])+lab(D,o,'D','',14)+lab(E,o,'E','',14)+lab(mid(A,D),o,'2','sm i',12)+lab(mid(D,B),o,'3','sm i',12)+TX(P(mid(D,E).x,D.y-6),'4','sm i')+TX(P(114,146),'?','sm i')},
+  s:[['∵ ~DE~ ∥ ~BC~ ∴ ∠ADE = ∠B','同位角相等'],['∠A = ∠A','公用角'],['∴ △ADE ∼ △ABC','AA 相似'],['∴ ~AD~ : ~AB~ = ~DE~ : ~BC~','對應邊成比例'],['~AB~ = 2 + 3 = 5，所以 2 : 5 = 4 : ~BC~',''],['2 × ~BC~ = 5 × 4，~BC~ = 10','內項積 = 外項積']]},
+ a3:{t:'用同側內角證平行',q:'已知：如圖，∠1 = 72°，∠2 = 108°。<br>求證：L ∥ M。',
+  idea:'思路：∠1 和 ∠2 不是直接的同位角或內錯角 → 先用對頂角把 ∠1 搬到 ∠3 → ∠3 與 ∠2 是同側內角。',
+  fig:()=>{const t=72*Math.PI/180,up=P(Math.cos(t),-Math.sin(t)),dn=mul(up,-1),X1=P(118,52),X2=add(X1,mul(dn,62/Math.sin(t))),R=P(1,0),Lf=P(-1,0);
+   const at=(X,a,b,r,n,c)=>arc(X,add(X,a),add(X,b),r,'am '+c)+TX(add(add(X,mul(norm(add(a,b)),r+14)),P(0,5)),n,'sm '+c);
+   return L(P(8,X1.y),P(212,X1.y),'seg')+L(P(8,X2.y),P(212,X2.y),'seg')+L(add(X1,mul(up,52)),add(X2,mul(dn,40)),'seg')+TX(P(204,X1.y-8),'L','mu')+TX(P(204,X2.y-8),'M','mu')+at(X1,R,up,16,'∠1','o')+at(X1,Lf,dn,16,'∠3','g')+at(X2,up,Lf,16,'∠2','i')},
+  s:[['∠3 = ∠1 = 72°','對頂角相等'],['∠3 + ∠2 = 72° + 108° = 180°',''],['∠3 與 ∠2 是 L、M 被截線所截的同側內角',''],['∴ L ∥ M','同側內角互補，兩直線平行']]},
+ a4:{t:'中垂線性質＋全等',q:'已知：P、Q 兩點都在 ~AB~ 的中垂線上，且分別在 ~AB~ 兩側。<br>求證：∠PAQ = ∠PBQ。',
+  idea:'思路：中垂線性質先給出兩組等長（~PA~=~PB~、~QA~=~QB~），再加公用邊 ~PQ~ → SSS。',
+  fig:()=>{const A=P(46,92),B=P(174,92),M=P(110,92),Pp=P(110,24),Q=P(110,154);return L(P(110,6),P(110,166),'pb')+rmk(M,B,Pp,'mk o',8)+L(A,B,'seg')+tick(A,M,1)+tick(M,B,1)+PG([Pp,A,Q,B],'tri')+tick(Pp,A,2,'mk i')+tick(Pp,B,2,'mk i')+tick(Q,A,3,'mk i')+tick(Q,B,3,'mk i')+arc(A,Pp,Q,16,'am o')+arc(B,Q,Pp,16,'am o')+fz([Pp,A,Q,B],['P','A','Q','B'])},
+  s:[['∵ P 在 ~AB~ 的中垂線上 ∴ ~PA~ = ~PB~','中垂線性質'],['∵ Q 在 ~AB~ 的中垂線上 ∴ ~QA~ = ~QB~','中垂線性質'],['在 △PAQ 與 △PBQ 中，~PQ~ = ~PQ~','公用邊'],['∴ △PAQ ≅ △PBQ','SSS 全等'],['∴ ∠PAQ = ∠PBQ','對應角相等']]},
+ a5:{t:'證明平行四邊形',q:'已知：ABCD 為平行四邊形，E、F 分別在 ~AD~、~BC~ 上，且 ~AE~ = ~CF~。<br>求證：四邊形 BFDE 是平行四邊形。',
+  idea:'思路：~ED~、~BF~ 本來就在平行的兩邊上 → 只差「相等」→ 用等量減等量 → 一組對邊平行且相等。',
+  fig:()=>{const A=P(52,34),D=P(200,34),B=P(20,140),C=P(168,140),E=P(92,34),F=P(128,140),o=cen(A,B,C,D);return PG([B,F,D,E],'fq')+PG([A,B,C,D],'tri')+PG([B,F,D,E],'mq')+tick(A,E,1,'mk i')+tick(F,C,1,'mk i')+DOT(E,'o')+DOT(F,'o')+fz([A,B,C,D],['A','B','C','D'])+TX(P(E.x,E.y-9),'E','o')+TX(P(F.x,F.y+20),'F','o')},
+  s:[['∵ ABCD 是平行四邊形 ∴ ~AD~ ∥ ~BC~，~AD~ = ~BC~','平行四邊形對邊平行且相等'],['∴ ~ED~ ∥ ~BF~','E 在 ~AD~ 上、F 在 ~BC~ 上'],['~ED~ = ~AD~ − ~AE~，~BF~ = ~BC~ − ~CF~',''],['又 ~AE~ = ~CF~ ∴ ~ED~ = ~BF~','等量減等量，差相等'],['∴ BFDE 是平行四邊形','一組對邊平行且相等']]},
+ a6:{t:'中點三角形的周長',q:'已知：D、E、F 分別為 △ABC 三邊 ~AB~、~BC~、~CA~ 的中點。<br>求證：△DEF 周長 = ½ △ABC 周長。',
+  idea:'思路：△DEF 的每一邊都是「兩邊中點連線」，各等於第三邊的一半，加起來就好。',
+  fig:()=>{const A=P(110,16),B=P(24,152),C=P(200,152),D=mid(A,B),E=mid(B,C),F=mid(C,A),o=cen(A,B,C);return PG([A,B,C],'tri')+PG([D,E,F],'mq')+tick(A,D,1)+tick(D,B,1)+tick(B,E,2)+tick(E,C,2)+tick(C,F,3)+tick(F,A,3)+fz([A,B,C],['A','B','C'])+lab(D,o,'D','o',14)+lab(E,o,'E','o',14)+lab(F,o,'F','o',14)},
+  s:[['∵ D、E 為 ~AB~、~BC~ 中點 ∴ ~DE~ = ½~AC~','兩邊中點連線性質'],['同理 ~EF~ = ½~AB~，~FD~ = ½~BC~','兩邊中點連線性質'],['~DE~ + ~EF~ + ~FD~ = ½(~AC~ + ~AB~ + ~BC~)','三式相加'],['∴ △DEF 周長 = ½ △ABC 周長','']]},
+ a7:{t:'用內分比求線段',q:'已知：△ABC 中，~AD~ 平分 ∠BAC 交 ~BC~ 於 D，~AB~ = 6，~AC~ = 4，~BC~ = 5。<br>求：~BD~ 的長。',
+  idea:'思路：看到角平分線交對邊 → 內分比 → 把 ~BC~ 依比例分配。',
+  fig:()=>{const A=P(146,18),B=P(18,148),C=P(204,148),D=add(B,mul(sub(C,B),.6)),o=cen(A,B,C);return PG([A,B,C],'tri')+L(A,D,'bis')+arc(A,B,D,20,'mk i')+arc(A,D,C,25,'mk i')+DOT(D,'i')+fz([A,B,C],['A','B','C'])+TX(P(D.x,D.y+18),'D','i')+lab(mid(A,B),o,'6','sm i',12)+lab(mid(A,C),o,'4','sm i',12)+TX(P(mid(B,D).x,B.y-6),'?','sm o')},
+  s:[['∵ ~AD~ 平分 ∠BAC ∴ ~BD~ : ~DC~ = ~AB~ : ~AC~','內分比性質'],['= 6 : 4 = 3 : 2',''],['~BD~ = 5 × 3/(3 + 2) = 3','把 ~BC~ = 5 依 3 : 2 分配']]},
+ a8:{t:'連續整數的和',q:'求證：任意兩個連續整數的和一定是奇數。',
+  idea:'思路：「連續整數」翻譯成 n、n + 1 → 相加 → 整理成 2 ×（整數）+ 1。',
+  s:[['設兩個連續整數為 n、n + 1（n 為整數）','用代數式表示'],['n + (n + 1) = 2n + 1','合併同類項'],['n 是整數，所以 2n 是偶數，2n + 1 是奇數','偶數 + 1 = 奇數'],['∴ 兩個連續整數的和必為奇數','']]}};
+$$('[data-ex]').forEach(el=>{const e=EX[el.dataset.ex];
+ el.innerHTML=`<div class="exh"><span class="tag">例題</span>${e.t}</div><div class="exb ${e.fig?'':'nf'}"><div><p>${o2(e.q)}</p><p class="idea">${o2(e.idea)}</p></div>${e.fig?`<svg class="sv" viewBox="0 0 220 186" aria-label="例題圖">${e.fig()}</svg>`:''}</div>
+ <table class="pf"><thead><tr><th>敘述</th><th>理由</th></tr></thead><tbody>${e.s.map((r,k)=>`<tr class="off"><td><span class="nb">${k+1}</span>${o2(r[0])}</td><td>${o2(r[1])}</td></tr>`).join('')}</tbody></table>
+ <div class="ctl"><button type="button" class="chip" data-x="n">下一步 ▸</button><button type="button" class="chip" data-x="a">全部顯示</button><button type="button" class="chip" data-x="r">重來</button></div>`;
+ const rows=[...el.querySelectorAll('tbody tr')];let k=0;
+ const upd=()=>{rows.forEach((r,j)=>r.classList.toggle('off',j>=k));el.querySelector('[data-x=n]').disabled=k>=rows.length};
+ el.querySelector('[data-x=n]').addEventListener('click',()=>{k++;upd()});
+ el.querySelector('[data-x=a]').addEventListener('click',()=>{k=rows.length;upd()});
+ el.querySelector('[data-x=r]').addEventListener('click',()=>{k=0;upd()});upd()});
+}
+</script>
+</body>
+</html>
