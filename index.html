@@ -53,6 +53,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <style>
 .sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);padding:44px 0;border-top:1px solid var(--line);align-items:start}
 .sec:first-of-type{border-top:0}
+.chap{display:flex;align-items:baseline;gap:14px;margin:48px 0 0;padding:18px 24px;background:var(--ink);color:var(--bg);border-radius:16px;font-size:clamp(24px,3vw,34px);font-weight:900}.chap span{color:var(--hl);font-size:.8em}
+.tab:first-child .chap{margin-top:28px}
+.chap+.sec{border-top:0}
 .sec.full{grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
 .no{display:inline-block;font-weight:900;color:var(--i);margin-right:8px}
@@ -144,6 +147,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <main>
 <!-- ================= 3-1 ================= -->
 <div class="tab" id="s31">
+<div class="chap"><span>3-1</span>證明與推理</div>
 
 <section class="sec" id="a1">
   <div>
@@ -379,7 +383,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </div>
 
 <!-- ================= 3-2 ================= -->
-<div class="tab" id="s32" hidden>
+<div class="tab" id="s32">
+<div class="chap"><span>3-2</span>三角形三心性質</div>
 
 <section class="sec" id="b1">
   <div>
@@ -550,13 +555,13 @@ function triMove(svg,get,draw,minA=2500){drag(svg,(i,p)=>{const pts=get();const 
 function press(sel,el){$$(sel).forEach(b=>b.setAttribute('aria-pressed',b===el))}
 
 /* ---------- tabs ---------- */
-function show(t){$$('.tab').forEach(x=>x.hidden=x.id!==t);$$('.side .grp').forEach(g=>g.classList.toggle('cur',g.dataset.t===t));$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
-function route(){show(location.hash.slice(1)==='s32'?'s32':'s31')}
-window.addEventListener('hashchange',route);route();
-$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.tab;route()}));
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.go),t=el.closest('.tab').id;
- const go=()=>el.scrollIntoView({behavior:'smooth',block:'start'});if(document.getElementById(t).hidden){location.hash=t;route();requestAnimationFrame(()=>requestAnimationFrame(go))}else go()}));
-const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('.side [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===e.target.id))})},{rootMargin:'-25% 0px -65% 0px'});
+function show(t){$$('.side .grp').forEach(g=>g.classList.toggle('cur',g.dataset.t===t));$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
+show('s31');
+if(location.hash==='#s32')requestAnimationFrame(()=>document.getElementById('s32').scrollIntoView());
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.tab);document.getElementById(b.dataset.tab).scrollIntoView({behavior:'smooth',block:'start'})}));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})));
+
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;$$('.side [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));show(e.target.closest('.tab').id)})},{rootMargin:'-25% 0px -65% 0px'});
 $$('.sec').forEach(x=>spy.observe(x));
 $$('.blank').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
 $$('[data-reveal]').forEach(btn=>btn.addEventListener('click',()=>{const bs=[...btn.closest('section').querySelectorAll('.blank')];const all=bs.every(x=>x.classList.contains('on'));bs.forEach(x=>x.classList.toggle('on',!all))}));
